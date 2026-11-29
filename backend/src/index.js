@@ -24,7 +24,8 @@ const app = express();
 app.use(helmet({ crossOriginResourcePolicy: false }));
 app.use(cors({
   origin(origin, callback) {
-    if (!origin || config.clientUrls.includes('*') || config.clientUrls.includes(origin)) {
+    const clean = origin ? origin.replace(/\/+$/, '') : origin;
+    if (!clean || config.clientUrls.includes('*') || config.clientUrls.includes(clean)) {
       return callback(null, true);
     }
     return callback(new Error('Origin not allowed by CORS'));

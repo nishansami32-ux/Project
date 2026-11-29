@@ -7,7 +7,7 @@ export const config = {
   port: num(process.env.PORT, 4000),
   clientUrls: (process.env.CLIENT_URL || 'http://localhost:5173')
     .split(',')
-    .map((s) => s.trim())
+    .map((s) => s.trim().replace(/\/+$/, ''))
     .filter(Boolean),
   databaseUrl:
     process.env.DATABASE_URL ||

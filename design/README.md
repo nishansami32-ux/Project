@@ -8,7 +8,11 @@ into Figma as editable layers, or used directly as a live prototype in the brows
 
 ```
 design/
-├─ veltory-design-kit.html   ⭐ the ONE file to import into Figma
+├─ veltory-3-pages.html      ⭐ the ONE file to import — 3 marked pages
+├─ veltory-design-kit.html   same board without the page bands
+├─ figma-01-foundations.html optional: page 1 alone
+├─ figma-02-components.html  optional: page 2 alone
+├─ figma-03-screens.html     optional: page 3 alone
 ├─ index.html                live source board (open with its assets folder)
 ├─ UI-UX-SPEC.md             personas, IA, flows, specs, a11y, i18n
 ├─ tokens/tokens.json        Tokens Studio sets (dark + light)
@@ -28,11 +32,17 @@ design/
 ## 1. The Figma file
 
 Figma has no public API for creating design files, so a `.fig` cannot be generated here.
-What you get instead is **`veltory-design-kit.html`** — a single 496 KB file with:
+What you get instead is **`veltory-3-pages.html`** — a single file with three marked pages:
+
+- **PAGE 01** — cover + foundations (brand, colour, type, spacing, motion)
+- **PAGE 02** — component library
+- **PAGE 03** — 14 screens + flows + system
+
+and it contains:
 
 - all 14 frames at true 1:1 size (1440 × 900 and 390 × 844),
 - **477 icons already converted to inline SVG** (no CDN, no JavaScript),
-- all four logos embedded as data URIs,
+- the supplied Veltory PNG artwork and the mark embedded once each as data URIs,
 - the entire CSS inlined,
 - no toolbar / chrome.
 
@@ -45,11 +55,15 @@ frames, text layers, vector icons and cards — not an image.
 
 1. Install **html.to.design** from the Figma Community.
 2. Figma → **Plugins** → run **html.to.design** → choose **Import from file**.
-3. Select `design/veltory-design-kit.html`. Set **Viewport width = 1440**,
+3. Select `design/veltory-3-pages.html`. Set **Viewport width = 1440**,
    **Full page = on**, **delay = 2000 ms** (only needed for the Google fonts).
 4. Import. One long frame appears containing every section.
-5. Select a section and press **S** (Slice) to cut the 14 `figure` blocks into individual
-   frames. Captions like "Dashboard · admin home · 1440 × 900" survive as layer names.
+5. Create three Figma pages and move each **PAGE 0n** band + its sections onto its own
+   page. Then select each screen `figure` and press **S** (Slice) to cut the 14 frames
+   into individual artboards. Captions like "Dashboard · admin home · 1440 × 900"
+   survive as layer names.
+   - Faster alternative: import `figma-01-foundations.html`, `figma-02-components.html`
+     and `figma-03-screens.html` one at a time, each onto its own Figma page.
 6. Install **Tokens Studio** → **Load from file** → `tokens/tokens.json` →
    **Create styles** to get editable colours, text styles and effects.
 7. Drag the four SVGs in `assets/` onto the canvas if you need standalone logo vectors.
