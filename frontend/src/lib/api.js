@@ -1,4 +1,10 @@
-const BASE = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
+// In production, fall back to the deployed API when the env var is still the
+// placeholder from setup. Local dev keeps using localhost / the LAN address.
+const configured = String(import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+const isPlaceholder = !configured || configured.includes('your-api');
+export const BASE = isPlaceholder
+  ? (import.meta.env.DEV ? 'http://localhost:4000/api' : 'https://veltory-api.onrender.com/api')
+  : configured;
 const TOKEN_KEY = 'veltory_token';
 const QUEUE_KEY = 'veltory_sales_queue';
 
