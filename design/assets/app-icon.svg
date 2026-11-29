@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Veltory app icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b18"/>
+      <stop offset="1" stop-color="#0c1329"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset=".5" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#c084fc"/>
+    </linearGradient>
+    <linearGradient id="faceL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#818cf8" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#818cf8" stop-opacity=".05"/>
+    </linearGradient>
+    <linearGradient id="faceR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c084fc" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#c084fc" stop-opacity=".04"/>
+    </linearGradient>
+    <linearGradient id="topF" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7dd3fc" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#818cf8" stop-opacity=".12"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".45" r=".62">
+      <stop offset="0" stop-color="#6366f1" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pulse" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a5f3fc"/>
+      <stop offset=".5" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e0e7ff"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#8ab4ff" stroke-opacity=".1" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#grid)"/>
+  <circle cx="256" cy="240" r="212" fill="url(#glow)"/>
+  <path d="M256 150 L372 210 L256 270 L140 210 Z" fill="url(#topF)" stroke="url(#edge)" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M140 210 L256 270 L256 392 L140 332 Z" fill="url(#faceL)" stroke="url(#edge)" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M372 210 L256 270 L256 392 L372 332 Z" fill="url(#faceR)" stroke="url(#edge)" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M162 316 L198 316 L214 290 L238 348 L258 306 L274 316 L350 316" fill="none" stroke="url(#pulse)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M388 112 C392 136 403 147 427 151 C403 155 392 166 388 190 C384 166 373 155 349 151 C373 147 384 136 388 112 Z" fill="url(#pulse)"/>
+</svg>

@@ -1,0 +1,2186 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Veltory — UI/UX Design Kit</title>
+<meta name="description" content="Figma-ready UI/UX design system and screen library for Veltory, the AI inventory, POS and demand-forecasting platform for small shops." />
+<link rel="icon" href="assets/logo-veltory-mark.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/board.css" />
+</head>
+<body>
+<div class="canvas-bg" aria-hidden="true">
+  <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+</div>
+
+<!-- ============================ toolbar ============================ -->
+<header class="chrome">
+  <a class="c-brand" href="#top">
+    <img class="brand-full" src="assets/logo-veltory.png" alt="Veltory" />
+  </a>
+  <span class="c-tag">UI/UX Kit · v1.0</span>
+  <nav class="c-nav">
+    <a href="#foundations">Foundations</a>
+    <a href="#components">Components</a>
+    <a href="#screens">Screens</a>
+    <a href="#flows">Flows</a>
+    <a href="#system">System</a>
+  </nav>
+  <div class="c-actions">
+    <div class="c-zoom">
+      <i data-lucide="zoom-out" style="width:13px;height:13px"></i>
+      <input id="zoom" type="range" min="35" max="100" value="80" aria-label="Board zoom" />
+      <span id="zoomVal">80%</span>
+    </div>
+    <span class="c-sep"></span>
+    <button class="c-btn icon" id="themeBtn" type="button" title="Toggle dark / light" aria-label="Toggle dark or light mode">
+      <i data-lucide="moon"></i>
+    </button>
+    <button class="c-btn" type="button" onclick="window.print()">
+      <i data-lucide="printer"></i> Export PDF
+    </button>
+  </div>
+</header>
+
+<main class="board" id="top">
+
+  <!-- ============================ cover ============================ -->
+  <section class="cover">
+    <div class="cover-left">
+      <span class="eyebrow"><span class="live"></span> Design system · 2026</span>
+      <h1>Veltory<span class="grad">inventory that thinks ahead.</span></h1>
+      <p class="lead">
+        A complete UI/UX kit for the AI inventory, POS and demand-forecasting platform built for
+        shops, showrooms and small wholesalers — barcode selling, expiry rescue, reorder automation
+        and a weekly AI briefing, in English and বাংলা.
+      </p>
+      <div class="meta-row">
+        <span class="meta-chip"><b>14</b> screens</span>
+        <span class="meta-chip"><b>2</b> themes</span>
+        <span class="meta-chip"><b>EN / বাংলা</b></span>
+        <span class="meta-chip"><b>WCAG 2.2</b> AA</span>
+        <span class="meta-chip"><b>PWA</b> offline-first</span>
+      </div>
+      <div class="cta-row">
+        <a class="b-btn pri" href="#screens">Browse screens <i data-lucide="arrow-right"></i></a>
+        <a class="b-btn ghost" href="#foundations">Design tokens <i data-lucide="swatch-book"></i></a>
+      </div>
+      <div class="cover-foot">
+        <img class="brand-full sm" src="assets/logo-veltory.png" alt="Veltory" />
+        <span>Veltory Design Kit</span>
+        <span class="line"></span>
+        <span>Figma-importable · 1440 × 900 · 390 × 844</span>
+      </div>
+    </div>
+
+    <div class="cover-right">
+      <div class="hero3d">
+        <div class="h3d-glow"></div>
+        <div class="h3d-card">
+          <div class="h3d-head">
+            <span class="av">V</span>
+            <div><b>Meghna Mart</b><small>Gulshan Branch · Live</small></div>
+            <span class="badge ok" style="margin-left:auto"><i data-lucide="wifi"></i> Online</span>
+          </div>
+          <div class="h3d-kpis">
+            <div class="h3d-kpi"><small>Stock value</small><b>৳8.4L</b><i>+4.2%</i></div>
+            <div class="h3d-kpi"><small>Revenue 30d</small><b>৳3.1L</b><i>+12.8%</i></div>
+            <div class="h3d-kpi"><small>Margin</small><b>31.4%</b><i>+1.9%</i></div>
+          </div>
+          <div class="h3d-chart">
+            <div class="ch-top"><span>Sales &amp; forecast</span><span class="badge info">AI</span></div>
+            <svg viewBox="0 0 320 96" aria-hidden="true">
+              <defs>
+                <linearGradient id="cArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#818cf8" stop-opacity=".45"/>
+                  <stop offset="1" stop-color="#818cf8" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="cLine" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#c084fc"/>
+                </linearGradient>
+              </defs>
+              <path d="M0 74 C28 70 44 58 70 60 C96 62 112 42 140 46 C168 50 184 32 212 36 C240 40 256 22 284 26 C302 28 312 20 320 18 L320 96 L0 96 Z" fill="url(#cArea)"/>
+              <path d="M0 74 C28 70 44 58 70 60 C96 62 112 42 140 46 C168 50 184 32 212 36 C240 40 256 22 284 26 C302 28 312 20 320 18" fill="none" stroke="url(#cLine)" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M212 36 C240 40 256 22 284 26 C302 28 312 20 320 18" fill="none" stroke="#c084fc" stroke-width="2.4" stroke-dasharray="4 4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="h3d-rows">
+            <div class="h3d-row"><i data-lucide="triangle-alert" style="color:#fbbf24;width:13px;height:13px"></i><b>Fresh Milk 1L</b><span>6 left</span><span class="badge warn">Restock</span></div>
+            <div class="h3d-row"><i data-lucide="clock" style="color:#fb7185;width:13px;height:13px"></i><b>Greek Yogurt</b><span>2 days</span><span class="badge dng">-25%</span></div>
+          </div>
+        </div>
+        <div class="h3d-chip one"><i data-lucide="trending-up"></i><div><small>Next week</small>+18% demand</div></div>
+        <div class="h3d-chip two"><i data-lucide="package-check"></i><div><small>PO received</small>4 SKUs restocked</div></div>
+        <div class="h3d-chip three"><i data-lucide="sparkles"></i><div><small>AI briefing</small>Ready to read</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ foundations ============================ -->
+  <section class="sheet" id="foundations">
+    <div class="sheet-head">
+      <span class="kicker">01</span>
+      <div>
+        <h2 class="sheet-title">Foundations</h2>
+        <p class="sheet-sub">The raw material: brand mark, colour, type, spacing, depth and motion. Every screen in this kit is assembled from these tokens.</p>
+      </div>
+      <div class="sheet-meta">
+        <span class="pill"><i data-lucide="palette"></i> 2 themes</span>
+        <span class="pill"><i data-lucide="type"></i> 2 families</span>
+        <span class="pill"><i data-lucide="sparkles"></i> 6 motion rules</span>
+      </div>
+    </div>
+
+    <div class="fgrid c2" style="margin-bottom:16px">
+      <!-- brand -->
+      <div class="fcard">
+        <h3><i data-lucide="shapes"></i> Brand &amp; logo</h3>
+        <p>A V-shaped inventory arrow rising into a growth arrow, supplied in navy and teal. The official artwork carries the tagline “Intelligent Inventory. Smarter Business.” at 16 px.</p>
+        <div class="logo-lockups">
+          <div class="lockup-row">
+            <img class="brand-full lg" src="assets/logo-veltory.png" alt="Veltory logo" />
+            <div>
+              <div class="lk-name">Full colour</div>
+              <small>Primary lockup · dark</small>
+            </div>
+            <div class="lk-meta">Wordmark + tagline<br />Clear space 8 px</div>
+          </div>
+          <div class="lockup-row">
+            <img class="brand-mark" src="assets/logo-veltory-mark.png" alt="App mark" style="border-radius:14px" />
+            <div>
+              <div class="lk-name">App mark</div>
+              <small>PWA · 512 px · maskable</small>
+            </div>
+            <div class="lk-meta">Radius 22.6%<br />Safe zone 80%</div>
+          </div>
+          <div class="lockup-row" style="background:#fff">
+            <img class="brand-full lg" src="assets/logo-veltory.png" alt="Veltory logo on light" />
+            <div>
+              <div class="lk-name" style="color:#0e1729">Full colour</div>
+              <small style="color:#5a6885">Primary lockup · light</small>
+            </div>
+            <div class="lk-meta" style="color:#94a3b8">Min width 96 px<br />Never stretch</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- colour -->
+      <div class="fcard">
+        <h3><i data-lucide="palette"></i> Colour</h3>
+        <p>Deep navy canvas, one gradient accent (cyan → indigo → violet) and four semantic tones. Accent is for action, never for large surfaces.</p>
+        <div class="sw-group">
+          <h5>Core</h5>
+          <div class="swatches">
+            <div class="sw"><span class="sw-color" style="background:#05070f"></span><div class="sw-meta"><b>Ink 950</b><code>#05070F</code></div></div>
+            <div class="sw"><span class="sw-color" style="background:#080c18"></span><div class="sw-meta"><b>Ink 900</b><code>#080C18</code></div></div>
+            <div class="sw"><span class="sw-color" style="background:#0b1226"></span><div class="sw-meta"><b>Ink 800</b><code>#0B1226</code></div></div>
+            <div class="sw"><span class="sw-color" style="background:#e9edf8"></span><div class="sw-meta"><b>Text</b><code>#E9EDF8</code></div></div>
+            <div class="sw"><span class="sw-color" style="background:#93a0bd"></span><div class="sw-meta"><b>Muted</b><code>#93A0BD</code></div></div>
+          </div>
+        </div>
+        <div class="sw-group">
+          <h5>Accent gradient</h5>
+          <div class="swatches">
+            <div class="sw"><span class="sw-color" style="background:#7dd3fc"></span><div class="sw-meta"><b>Cyan</b><code>#7DD3FC</code></div></div>
+            <div class="sw"><span class="sw-color" style="background:#818cf8"></span><div class="sw-meta"><b>Indigo</b><code>#818CF8</code></div></div>
+            <div class="sw"><span class="sw-color" style="background:#c084fc"></span><div class="sw-meta"><b>Violet</b><code>#C084FC</code></div></div>
+            <div class="sw"><span class="sw-color" style="background:#34d399"></span><div class="sw-meta"><b>Success</b><code>#34D399</code></div></div>
+            <div class="sw"><span class="sw-color" style="background:#fbbf24"></span><div class="sw-meta"><b>Warning</b><code>#FBBF24</code></div></div>
+          </div>
+        </div>
+        <div class="sw-group" style="margin-bottom:0">
+          <h5>Semantic pairs</h5>
+          <div class="demo-row">
+            <span class="badge ok"><i data-lucide="check"></i> In stock</span>
+            <span class="badge warn"><i data-lucide="triangle-alert"></i> Low stock</span>
+            <span class="badge dng"><i data-lucide="x"></i> Expired</span>
+            <span class="badge info"><i data-lucide="sparkles"></i> AI insight</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fgrid c2" style="margin-bottom:16px">
+      <!-- type -->
+      <div class="fcard">
+        <h3><i data-lucide="type"></i> Typography</h3>
+        <p>Space Grotesk for numbers and headlines, Inter for interface, Hind Siliguri for Bangla. Tabular numerals everywhere money or stock is shown.</p>
+        <div class="type-spec">
+          <div class="ts-row"><div class="ts-name">Display<span>56 / 1.02</span></div><div class="ts-demo" style="font-family:var(--display);font-size:40px;font-weight:700;letter-spacing:-1.8px">Never run out.</div></div>
+          <div class="ts-row"><div class="ts-name">Heading 1<span>24 / 1.1</span></div><div class="ts-demo" style="font-family:var(--display);font-size:24px;font-weight:700;letter-spacing:-0.7px">Inventory overview</div></div>
+          <div class="ts-row"><div class="ts-name">Heading 2<span>16 / 1.2</span></div><div class="ts-demo" style="font-size:16px;font-weight:600">Restock priorities</div></div>
+          <div class="ts-row"><div class="ts-name">Body<span>14 / 1.55</span></div><div class="ts-demo" style="font-size:14px;color:var(--muted)">Six products are below their reorder level today.</div></div>
+          <div class="ts-row"><div class="ts-name">Caption<span>11 / 1.4</span></div><div class="ts-demo" style="font-size:11px;color:var(--muted)">Updated 2 minutes ago · Gulshan branch</div></div>
+          <div class="ts-row"><div class="ts-name">Bangla<span>Hind Siliguri</span></div><div class="ts-demo" style="font-family:'Hind Siliguri';font-size:20px">স্টক ম্যানেজমেন্ট সহজ হয়েছে</div></div>
+          <div class="ts-row"><div class="ts-name">Numeric<span>tabular</span></div><div class="ts-demo mono" style="font-size:16px">৳ 1,24,800.00 · 1,024 units</div></div>
+        </div>
+      </div>
+
+      <!-- spacing / radius / elevation -->
+      <div class="fcard">
+        <h3><i data-lucide="ruler"></i> Space, radius &amp; depth</h3>
+        <p>A 4 px base grid, five radii and one elevation ladder. Cards are glass on dark, solid white on light.</p>
+        <div class="fgrid c2" style="gap:18px">
+          <div>
+            <h5 style="margin:0 0 8px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:700">Spacing scale</h5>
+            <div class="token-list">
+              <div class="token-row"><span class="token-key">space-1</span><span class="token-bar" style="width:4px"></span><span class="token-val">4</span></div>
+              <div class="token-row"><span class="token-key">space-2</span><span class="token-bar" style="width:8px"></span><span class="token-val">8</span></div>
+              <div class="token-row"><span class="token-key">space-3</span><span class="token-bar" style="width:12px"></span><span class="token-val">12</span></div>
+              <div class="token-row"><span class="token-key">space-4</span><span class="token-bar" style="width:16px"></span><span class="token-val">16</span></div>
+              <div class="token-row"><span class="token-key">space-6</span><span class="token-bar" style="width:24px"></span><span class="token-val">24</span></div>
+              <div class="token-row"><span class="token-key">space-8</span><span class="token-bar" style="width:32px"></span><span class="token-val">32</span></div>
+              <div class="token-row"><span class="token-key">space-12</span><span class="token-bar" style="width:48px"></span><span class="token-val">48</span></div>
+            </div>
+          </div>
+          <div>
+            <h5 style="margin:0 0 8px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:700">Radius</h5>
+            <div class="demo-row" style="gap:6px">
+              <span style="width:34px;height:34px;background:var(--grad-soft);border:1px solid var(--line2);border-radius:6px;display:grid;place-items:center;font-size:8px">6</span>
+              <span style="width:34px;height:34px;background:var(--grad-soft);border:1px solid var(--line2);border-radius:9px;display:grid;place-items:center;font-size:8px">9</span>
+              <span style="width:34px;height:34px;background:var(--grad-soft);border:1px solid var(--line2);border-radius:12px;display:grid;place-items:center;font-size:8px">12</span>
+              <span style="width:34px;height:34px;background:var(--grad-soft);border:1px solid var(--line2);border-radius:16px;display:grid;place-items:center;font-size:8px">16</span>
+              <span style="width:34px;height:34px;background:var(--grad-soft);border:1px solid var(--line2);border-radius:99px;display:grid;place-items:center;font-size:8px">∞</span>
+            </div>
+            <h5 style="margin:14px 0 8px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:700">Elevation</h5>
+            <div class="demo-row" style="gap:8px">
+              <span style="width:56px;height:40px;border-radius:10px;background:var(--glass2);border:1px solid var(--line);box-shadow:0 6px 14px -8px rgba(0,0,0,.7);display:grid;place-items:center;font-size:8px;color:var(--muted)">sm</span>
+              <span style="width:56px;height:40px;border-radius:10px;background:var(--glass2);border:1px solid var(--line);box-shadow:0 14px 30px -16px rgba(0,0,0,.8);display:grid;place-items:center;font-size:8px;color:var(--muted)">md</span>
+              <span style="width:56px;height:40px;border-radius:10px;background:var(--glass2);border:1px solid var(--line);box-shadow:0 26px 50px -22px rgba(0,0,0,.9);display:grid;place-items:center;font-size:8px;color:var(--muted)">lg</span>
+            </div>
+            <div class="demo-note">Glass = <b>blur 18</b> + <b>1 px</b> white 9% border + inset top highlight.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fgrid c3">
+      <!-- glass -->
+      <div class="fcard">
+        <h3><i data-lucide="layers"></i> Glass &amp; 3D</h3>
+        <p>Three layers create depth: ambient glow, frosted panel, content. Tilt is reserved for hero and POS cards.</p>
+        <div class="glass-stack">
+          <div class="glass-layer l1"></div>
+          <div class="glass-layer l2"></div>
+          <div class="glass-layer l3">
+            <span class="gl-line"></span>
+            <span class="gl-line dim"></span>
+            <span class="gl-line dim2"></span>
+          </div>
+          <span class="glass-note">perspective 900 · rotateY 6° · translateZ 30</span>
+        </div>
+      </div>
+
+      <!-- motion -->
+      <div class="fcard">
+        <h3><i data-lucide="wand-sparkles"></i> Motion</h3>
+        <p>Calm by default. Motion explains state, never decorates idle UI. 160–420 ms, ease-out.</p>
+        <div class="motion-grid">
+          <div class="motion-tile"><div class="mt-float"></div><span>Float</span></div>
+          <div class="motion-tile"><div class="mt-tilt"></div><span>Tilt 3D</span></div>
+          <div class="motion-tile"><div class="mt-shimmer"></div><span>Shimmer</span></div>
+          <div class="motion-tile"><div class="mt-pulse"><i style="height:12px"></i><i style="height:24px"></i><i style="height:34px"></i><i style="height:20px"></i><i style="height:14px"></i></div><span>Voice</span></div>
+        </div>
+      </div>
+
+      <!-- icons -->
+      <div class="fcard">
+        <h3><i data-lucide="shapes"></i> Iconography</h3>
+        <p>Lucide, 1.9 px stroke, 16 px in tables, 20 px in nav, 24 px in empty states. Always paired with a label.</p>
+        <div class="demo-row" style="gap:7px">
+          <span class="st-ic" style="width:32px;height:32px;border-radius:9px"><i data-lucide="layout-dashboard"></i></span>
+          <span class="st-ic" style="width:32px;height:32px;border-radius:9px"><i data-lucide="package"></i></span>
+          <span class="st-ic" style="width:32px;height:32px;border-radius:9px"><i data-lucide="scan-line"></i></span>
+          <span class="st-ic" style="width:32px;height:32px;border-radius:9px"><i data-lucide="truck"></i></span>
+          <span class="st-ic" style="width:32px;height:32px;border-radius:9px"><i data-lucide="git-branch"></i></span>
+          <span class="st-ic" style="width:32px;height:32px;border-radius:9px"><i data-lucide="bar-chart-3"></i></span>
+          <span class="st-ic" style="width:32px;height:32px;border-radius:9px"><i data-lucide="sparkles"></i></span>
+          <span class="st-ic" style="width:32px;height:32px;border-radius:9px"><i data-lucide="history"></i></span>
+        </div>
+        <div class="demo-row" style="margin-top:10px;gap:14px">
+          <span class="tiny muted">16 · inline</span>
+          <span style="font-size:18px;color:var(--muted)"><i data-lucide="bell"></i></span>
+          <span style="font-size:24px;color:var(--muted)"><i data-lucide="inbox"></i></span>
+          <span class="tiny dim" style="margin-left:auto">stroke 1.9</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ components ============================ -->
+  <section class="sheet" id="components">
+    <div class="sheet-head">
+      <span class="kicker">02</span>
+      <div>
+        <h2 class="sheet-title">Component library</h2>
+        <p class="sheet-sub">Reusable building blocks with every state — default, hover, focus, active, disabled, loading and error.</p>
+      </div>
+      <div class="sheet-meta">
+        <span class="pill"><i data-lucide="mouse-pointer-click"></i> 6 states each</span>
+        <span class="pill"><i data-lucide="keyboard"></i> keyboard-ready</span>
+      </div>
+    </div>
+
+    <div class="cgrid">
+      <!-- buttons -->
+      <div class="cg">
+        <h4>Buttons</h4>
+        <div class="demo-col">
+          <div class="demo-row">
+            <button class="bt pri"><i data-lucide="plus"></i> Add product</button>
+            <button class="bt"><i data-lucide="download"></i> Export</button>
+            <button class="bt icon"><i data-lucide="more-horizontal"></i></button>
+          </div>
+          <div class="demo-row">
+            <button class="bt sm pri">Charge ৳1,240</button>
+            <button class="bt sm">Hold</button>
+            <button class="bt sm dng"><i data-lucide="trash-2"></i> Delete</button>
+            <button class="bt sm" disabled style="opacity:.45">Disabled</button>
+          </div>
+          <div class="demo-row">
+            <button class="bt" style="border-color:rgba(129,140,248,.6);box-shadow:0 0 0 3px rgba(99,102,241,.18)"><i data-lucide="search"></i> Focus</button>
+            <button class="bt" style="opacity:.6"><i data-lucide="loader-2" class="animate-spin" style="animation:spin 1s linear infinite"></i> Saving…</button>
+          </div>
+        </div>
+        <div class="demo-note"><b>Primary</b> = one per view. <b>Ghost</b> = secondary. Destructive never sits next to primary.</div>
+      </div>
+
+      <!-- inputs -->
+      <div class="cg">
+        <h4>Inputs &amp; fields</h4>
+        <div class="demo-col">
+          <div class="field"><label>Product name</label><input class="inp" value="Fresh Milk 1L" /></div>
+          <div class="field"><label>Search</label><div class="inp-w"><i data-lucide="search"></i><input class="inp" placeholder="Scan or type a barcode…" /></div></div>
+          <div class="field"><label>Barcode</label><div class="inp-w"><i data-lucide="barcode"></i><input class="inp mono" value="8941100501236" /><span class="tail"><i data-lucide="scan-line"></i></span></div></div>
+          <div class="field"><label>Error state</label><input class="inp" value="0" style="border-color:rgba(251,113,133,.6);box-shadow:0 0 0 3px rgba(251,113,133,.14)" /><span class="tiny" style="color:var(--rose)">Quantity must be greater than 0</span></div>
+        </div>
+      </div>
+
+      <!-- badges -->
+      <div class="cg">
+        <h4>Badges, chips &amp; tabs</h4>
+        <div class="demo-col">
+          <div class="demo-row">
+            <span class="badge ok"><i data-lucide="check"></i> In stock</span>
+            <span class="badge warn">Low</span>
+            <span class="badge dng">Expired</span>
+            <span class="badge info"><i data-lucide="sparkles"></i> AI</span>
+            <span class="badge neu">Draft</span>
+          </div>
+          <div class="demo-row">
+            <span class="chip on">All</span>
+            <span class="chip">Beverages</span>
+            <span class="chip">Dairy</span>
+            <span class="chip">Pharmacy</span>
+          </div>
+          <div class="demo-row" style="gap:0;border-bottom:1px solid var(--line);padding-bottom:0">
+            <span style="font-size:10.5px;font-weight:700;padding:6px 10px;border-bottom:2px solid var(--indigo);color:var(--ink)">Overview</span>
+            <span style="font-size:10.5px;padding:6px 10px;color:var(--muted)">Batches</span>
+            <span style="font-size:10.5px;padding:6px 10px;color:var(--muted)">Movements</span>
+          </div>
+        </div>
+        <div class="demo-note">Colour is never the only signal — every status ships with an icon or a word.</div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="cg span2">
+        <h4>Stat cards</h4>
+        <div class="kpis">
+          <div class="st i">
+            <div class="st-top"><span class="st-ic"><i data-lucide="boxes"></i></span><span class="st-lbl">Stock value</span></div>
+            <div class="st-val">৳8.4L</div>
+            <div class="st-hint"><b>+4.2%</b> vs last month</div>
+          </div>
+          <div class="st c">
+            <div class="st-top"><span class="st-ic"><i data-lucide="trending-up"></i></span><span class="st-lbl">Revenue 30d</span></div>
+            <div class="st-val">৳3.1L</div>
+            <div class="st-hint"><b>+12.8%</b> · 412 orders</div>
+          </div>
+          <div class="st e">
+            <div class="st-top"><span class="st-ic"><i data-lucide="wallet"></i></span><span class="st-lbl">Profit 30d</span></div>
+            <div class="st-val">৳97.4K</div>
+            <div class="st-hint"><b>31.4%</b> margin</div>
+          </div>
+          <div class="st a">
+            <div class="st-top"><span class="st-ic"><i data-lucide="triangle-alert"></i></span><span class="st-lbl">Low stock</span></div>
+            <div class="st-val">06</div>
+            <div class="st-hint">5 expiring this week</div>
+          </div>
+        </div>
+        <div class="demo-note">One metric per card, one comparison per card. Numbers use Space Grotesk with tabular figures.</div>
+      </div>
+
+      <!-- meters -->
+      <div class="cg">
+        <h4>Stock meters</h4>
+        <div class="demo-col">
+          <div>
+            <div class="between tiny" style="margin-bottom:4px"><span>Fresh Milk 1L</span><span class="muted">6 / 40</span></div>
+            <div class="meter dng"><i style="width:15%"></i></div>
+          </div>
+          <div>
+            <div class="between tiny" style="margin-bottom:4px"><span>Basmati Rice 5kg</span><span class="muted">28 / 60</span></div>
+            <div class="meter warn"><i style="width:47%"></i></div>
+          </div>
+          <div>
+            <div class="between tiny" style="margin-bottom:4px"><span>Paracetamol 500mg</span><span class="muted">184 / 200</span></div>
+            <div class="meter ok"><i style="width:92%"></i></div>
+          </div>
+          <div>
+            <div class="between tiny" style="margin-bottom:4px"><span>Olive Oil 500ml</span><span class="muted">0 / 24</span></div>
+            <div class="meter dng"><i style="width:2%"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- table -->
+      <div class="cg span2">
+        <h4>Data table</h4>
+        <table class="tbl">
+          <thead><tr><th>Product</th><th>Stock</th><th>Price</th><th>Expiry</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="cell"><span class="thumb"><i data-lucide="milk"></i></span><div><b>Fresh Milk 1L</b><span class="sub">BEV-001 · 8941100501236</span></div></div></td>
+              <td style="width:110px"><div class="between tiny" style="margin-bottom:3px"><b>6</b><span class="dim">/ 40</span></div><div class="meter dng"><i style="width:15%"></i></div></td>
+              <td class="mono">৳95.00</td><td class="tiny muted">12 Dec 2026</td><td><span class="badge warn">Low</span></td>
+              <td><i data-lucide="more-horizontal" style="color:var(--dim)"></i></td>
+            </tr>
+            <tr>
+              <td><div class="cell"><span class="thumb"><i data-lucide="pill"></i></span><div><b>Paracetamol 500mg</b><span class="sub">PHR-014 · 8941100507712</span></div></div></td>
+              <td style="width:110px"><div class="between tiny" style="margin-bottom:3px"><b>184</b><span class="dim">/ 200</span></div><div class="meter ok"><i style="width:92%"></i></div></td>
+              <td class="mono">৳2.50</td><td class="tiny muted">04 Mar 2028</td><td><span class="badge ok">In stock</span></td>
+              <td><i data-lucide="more-horizontal" style="color:var(--dim)"></i></td>
+            </tr>
+            <tr>
+              <td><div class="cell"><span class="thumb"><i data-lucide="wheat"></i></span><div><b>Basmati Rice 5kg</b><span class="sub">GRC-006 · 8941100503341</span></div></div></td>
+              <td style="width:110px"><div class="between tiny" style="margin-bottom:3px"><b>28</b><span class="dim">/ 60</span></div><div class="meter warn"><i style="width:47%"></i></div></td>
+              <td class="mono">৳780.00</td><td class="tiny muted">20 Aug 2027</td><td><span class="badge info">Restock soon</span></td>
+              <td><i data-lucide="more-horizontal" style="color:var(--dim)"></i></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- empty / loading -->
+      <div class="cg">
+        <h4>Empty &amp; loading</h4>
+        <div class="demo-col">
+          <div style="border:1px dashed var(--line2);border-radius:11px;padding:14px;text-align:center">
+            <span class="st-ic" style="margin:0 auto;width:34px;height:34px;border-radius:10px"><i data-lucide="inbox"></i></span>
+            <b style="display:block;font-size:10.5px;margin-top:8px">No sales yet today</b>
+            <p class="tiny muted" style="margin:2px 0 8px">Ring up your first order in POS.</p>
+            <button class="bt sm pri">Open POS</button>
+          </div>
+          <div class="demo-row" style="gap:6px">
+            <span style="height:8px;border-radius:99px;background:var(--line2);flex:1;overflow:hidden;display:block"><span style="display:block;height:100%;width:40%;background:var(--grad)"></span></span>
+            <span class="tiny dim">syncing</span>
+          </div>
+          <div class="demo-row"><span class="badge ok"><i data-lucide="check"></i> Saved</span><span class="badge neu">Queued offline</span></div>
+        </div>
+      </div>
+
+      <!-- modal -->
+      <div class="cg span2">
+        <h4>Modal &amp; destructive confirm</h4>
+        <div class="demo-row" style="align-items:stretch;gap:14px">
+          <div class="pnl" style="width:280px;padding:14px">
+            <div class="between"><b style="font-size:11px">Add product</b><i data-lucide="x" style="color:var(--dim)"></i></div>
+            <div class="demo-col" style="margin-top:10px;gap:8px">
+              <input class="inp" placeholder="Product name" />
+              <div class="demo-row" style="gap:6px"><input class="inp" placeholder="Barcode" style="flex:1" /><button class="bt icon" style="height:34px"><i data-lucide="scan-line"></i></button></div>
+              <div class="demo-row" style="gap:6px"><input class="inp" placeholder="Qty" /><input class="inp" placeholder="Price ৳" /></div>
+            </div>
+            <div class="demo-row" style="margin-top:10px;justify-content:flex-end"><button class="bt sm">Cancel</button><button class="bt sm pri">Save product</button></div>
+          </div>
+          <div class="pnl" style="width:280px;padding:14px;border-color:rgba(251,113,133,.3)">
+            <div class="row"><span class="st-ic" style="color:var(--rose);border-color:rgba(251,113,133,.3);background:rgba(251,113,133,.12)"><i data-lucide="trash-2"></i></span><b style="font-size:11px">Archive this product?</b></div>
+            <p class="tiny muted" style="margin:8px 0 0">Sales history and stock movements stay intact. You can restore it later.</p>
+            <div class="demo-row" style="margin-top:10px;justify-content:flex-end"><button class="bt sm">Keep</button><button class="bt sm dng">Archive</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- toast -->
+      <div class="cg">
+        <h4>Toasts &amp; feedback</h4>
+        <div class="demo-col">
+          <div class="pnl" style="padding:9px 11px;border-color:rgba(52,211,153,.3)">
+            <div class="row"><span class="st-ic" style="width:22px;height:22px;color:var(--emerald);border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.12)"><i data-lucide="check"></i></span><div class="grow"><b style="font-size:10px;display:block">Sale completed</b><span class="tiny muted">INV-2601-0142 · ৳1,240</span></div></div>
+          </div>
+          <div class="pnl" style="padding:9px 11px;border-color:rgba(251,191,36,.3)">
+            <div class="row"><span class="st-ic" style="width:22px;height:22px;color:var(--amber);border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.12)"><i data-lucide="wifi-off"></i></span><div class="grow"><b style="font-size:10px;display:block">Offline — sale queued</b><span class="tiny muted">Will sync automatically</span></div></div>
+          </div>
+          <div class="demo-note">Bottom-right on desktop, above the tab bar on mobile. 4 s auto-dismiss, pause on hover.</div>
+        </div>
+      </div>
+
+      <!-- scanner -->
+      <div class="cg">
+        <h4>Barcode scanner</h4>
+        <div style="position:relative;height:132px;border-radius:12px;overflow:hidden;border:1px solid var(--line2);background:radial-gradient(circle at 50% 40%,#1a2340,#070b18)">
+          <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:96px;height:96px">
+            <span style="position:absolute;left:0;top:0;width:16px;height:16px;border:2px solid #fff;border-right:0;border-bottom:0;border-radius:5px 0 0 0"></span>
+            <span style="position:absolute;right:0;top:0;width:16px;height:16px;border:2px solid #fff;border-left:0;border-bottom:0;border-radius:0 5px 0 0"></span>
+            <span style="position:absolute;left:0;bottom:0;width:16px;height:16px;border:2px solid #fff;border-right:0;border-top:0;border-radius:0 0 0 5px"></span>
+            <span style="position:absolute;right:0;bottom:0;width:16px;height:16px;border:2px solid #fff;border-left:0;border-top:0;border-radius:0 0 5px 0"></span>
+          </div>
+          <div style="position:absolute;left:8px;right:8px;height:2px;background:linear-gradient(90deg,transparent,#7dd3fc,transparent);box-shadow:0 0 10px #7dd3fc;animation:laser 2.4s ease-in-out infinite"></div>
+          <span style="position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:9px;color:rgba(233,237,248,.85)">Point at a barcode</span>
+        </div>
+        <div class="demo-note">Camera needs HTTPS. Manual entry always visible as fallback.</div>
+      </div>
+
+      <!-- chat -->
+      <div class="cg">
+        <h4>AI chat &amp; voice</h4>
+        <div class="demo-col">
+          <div class="msg ai"><span class="av"><i data-lucide="sparkles"></i></span><div class="bubble">Milk is below reorder level — <b>6 left</b>. Order 24 units to cover 9 days?<div class="src"><i data-lucide="database"></i> Live stock · on-device rules</div></div></div>
+          <div class="msg me"><span class="av">A</span><div class="bubble">Yes, create the PO.</div></div>
+          <div class="composer" style="margin:0"><span class="mic"><i data-lucide="mic"></i></span><div class="wave"><i style="height:8px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i></div><span class="tiny muted">Listening…</span><span class="send" style="margin-left:auto"><i data-lucide="arrow-up"></i></span></div>
+        </div>
+      </div>
+
+      <!-- nav -->
+      <div class="cg">
+        <h4>Navigation states</h4>
+        <div class="demo-col" style="gap:4px">
+          <span class="sc-nav" style="display:flex;flex-direction:column;gap:2px">
+            <a class="on" style="pointer-events:none"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+            <a style="pointer-events:none"><i data-lucide="package"></i> Products <span class="cnt">6</span></a>
+            <a style="pointer-events:none"><i data-lucide="scan-line"></i> Point of sale</a>
+          </span>
+        </div>
+        <div class="demo-note">Active = gradient tint + 3 px gradient bar. Counts only for exceptions.</div>
+      </div>
+
+      <!-- command palette -->
+      <div class="cg span2">
+        <h4>Command palette <span class="c-kbd" style="margin-left:auto">⌘ K</span></h4>
+        <div class="pnl" style="padding:8px;max-width:420px">
+          <div class="inp-w"><i data-lucide="search"></i><input class="inp" placeholder="Search products, actions, pages…" style="border:0;background:transparent" /></div>
+          <div style="margin-top:6px;border-top:1px solid var(--line);padding-top:6px">
+            <div class="row" style="padding:5px 7px;border-radius:7px;background:var(--glass2)"><i data-lucide="scan-line" style="color:var(--indigo)"></i><span style="font-size:10px">Scan barcode to sell</span><span class="tiny dim" style="margin-left:auto">POS</span></div>
+            <div class="row" style="padding:5px 7px"><i data-lucide="plus" style="color:var(--muted)"></i><span style="font-size:10px">Add product</span><span class="tiny dim" style="margin-left:auto">Products</span></div>
+            <div class="row" style="padding:5px 7px"><i data-lucide="sparkles" style="color:var(--muted)"></i><span style="font-size:10px">Ask AI about stock</span><span class="tiny dim" style="margin-left:auto">Assistant</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENS:START -->
+  <section class="sheet" id="screens">
+    <div class="sheet-head">
+      <span class="kicker">03</span>
+      <div>
+        <h2 class="sheet-title">Screens</h2>
+        <p class="sheet-sub">Eleven desktop frames at 1440 × 900 and three mobile frames at 390 × 844, all built from the same tokens. Every frame is a real layout, not a picture.</p>
+      </div>
+      <div class="sheet-meta">
+        <span class="pill"><i data-lucide="monitor"></i> 11 desktop</span>
+        <span class="pill"><i data-lucide="smartphone"></i> 3 mobile</span>
+        <span class="pill"><i data-lucide="moon"></i> dark + light</span>
+      </div>
+    </div>
+
+    <div class="frames">
+
+      <!-- 01 landing -->
+      <figure style="margin:0">
+        <figcaption class="frame-cap"><span class="dot"></span><b>Landing page</b><span class="muted">· public marketing</span><em>1440 × 900</em></figcaption>
+        <div class="frame-body desktop">
+          <div class="lp">
+            <nav class="lp-nav">
+              <div class="c-brand" style="gap:8px">
+                <img class="brand-full" src="assets/logo-veltory.png" alt="Veltory" />
+              </div>
+              <div class="lp-links">
+                <a>Product</a><a>AI forecasting</a><a>Pricing</a><a>Docs</a>
+              </div>
+              <div class="right">
+                <button class="bt ghost" style="border:0"><i data-lucide="languages"></i> বাংলা</button>
+                <button class="bt">Sign in</button>
+                <button class="bt pri">Start free <i data-lucide="arrow-right"></i></button>
+              </div>
+            </nav>
+
+            <div class="lp-hero">
+              <div>
+                <span class="lp-badge"><i data-lucide="sparkles"></i> AI inventory for small shops</span>
+                <h1 class="lp-h1">Never run out.<br />Never <span class="grad">overstock.</span></h1>
+                <p class="lp-sub">
+                  Track every unit, expiry date and taka of margin across your branches.
+                  Veltory predicts what sells next week and tells you exactly what to reorder —
+                  before your shelf goes empty.
+                </p>
+                <div class="lp-cta">
+                  <button class="b-btn pri">Create free account <i data-lucide="arrow-right"></i></button>
+                  <button class="b-btn ghost"><i data-lucide="play"></i> Watch 90-sec demo</button>
+                </div>
+                <div class="lp-stats">
+                  <div class="lp-stat"><b>৳8.4L</b><small>stock tracked</small></div>
+                  <div class="lp-stat"><b>412</b><small>orders / month</small></div>
+                  <div class="lp-stat"><b>31.4%</b><small>avg. margin</small></div>
+                  <div class="lp-stat"><b>2 min</b><small>to first sale</small></div>
+                </div>
+              </div>
+
+              <div class="lp-visual">
+                <div class="lp-card">
+                  <div class="lp-card-top">
+                    <span class="av" style="width:24px;height:24px;border-radius:7px;background:var(--grad);display:grid;place-items:center;color:#070b16;font-size:9px;font-weight:800">V</span>
+                    <b>Meghna Mart · Live dashboard</b>
+                    <span class="badge ok"><i data-lucide="wifi"></i> Online</span>
+                  </div>
+                  <div class="lp-grid2">
+                    <div class="lp-mini"><small>Stock value</small><b>৳8.4L</b><span>+4.2%</span></div>
+                    <div class="lp-mini"><small>Revenue 30d</small><b>৳3.1L</b><span>+12.8%</span></div>
+                  </div>
+                  <div class="lp-chart">
+                    <div class="between" style="font-size:8.5px;color:var(--muted);margin-bottom:2px"><span>Demand forecast</span><span class="badge info">94% confidence</span></div>
+                    <svg viewBox="0 0 320 92" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="lpA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#818cf8" stop-opacity=".45"/><stop offset="1" stop-color="#818cf8" stop-opacity="0"/></linearGradient>
+                        <linearGradient id="lpL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+                      </defs>
+                      <path d="M0 70 C26 66 42 54 68 56 C94 58 110 40 138 44 C166 48 182 30 210 34 C238 38 254 20 282 24 C300 26 310 18 320 16 L320 92 L0 92 Z" fill="url(#lpA)"/>
+                      <path d="M0 70 C26 66 42 54 68 56 C94 58 110 40 138 44 C166 48 182 30 210 34 C238 38 254 20 282 24 C300 26 310 18 320 16" fill="none" stroke="url(#lpL)" stroke-width="2.4" stroke-linecap="round"/>
+                      <path d="M210 34 C238 38 254 20 282 24 C300 26 310 18 320 16" fill="none" stroke="#c084fc" stroke-width="2.4" stroke-dasharray="4 4"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="lp-float f1"><i data-lucide="triangle-alert"></i> 6 low stock</div>
+                <div class="lp-float f2"><i data-lucide="trending-up"></i> +18% next week</div>
+                <div class="lp-float f3"><i data-lucide="sparkles"></i> Weekly AI report ready</div>
+              </div>
+            </div>
+
+            <div class="lp-feats">
+              <div class="lp-feat"><span class="ic"><i data-lucide="scan-line"></i></span><b>Barcode POS</b><p>Scan, sell, print a PDF receipt — works offline.</p></div>
+              <div class="lp-feat"><span class="ic"><i data-lucide="brain"></i></span><b>Demand forecast</b><p>Holt-Winters on your own sales, not guesswork.</p></div>
+              <div class="lp-feat"><span class="ic"><i data-lucide="clock"></i></span><b>Expiry rescue</b><p>AI discounts before stock becomes waste.</p></div>
+              <div class="lp-feat"><span class="ic"><i data-lucide="truck"></i></span><b>Reorder automation</b><p>One-click purchase orders over WhatsApp.</p></div>
+            </div>
+
+            <div class="lp-strip">
+              <i data-lucide="shield-check" style="color:var(--emerald)"></i>
+              <span><b>Built for grocery, pharmacy and wholesale.</b> Multi-branch · Staff roles · English &amp; বাংলা</span>
+              <span class="logos"><span>SHOPIFY</span><span>WOOCOMMERCE</span><span>bKASH</span><span>WHATSAPP</span></span>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <!-- 02 login -->
+      <figure style="margin:0">
+        <figcaption class="frame-cap"><span class="dot"></span><b>Sign in</b><span class="muted">· returning admin</span><em>1440 × 900</em></figcaption>
+        <div class="frame-body desktop">
+          <div class="auth">
+            <div class="auth-left">
+              <div class="auth-form">
+                <div class="auth-brand">
+                  <img class="brand-full" src="assets/logo-veltory.png" alt="Veltory" />
+                  <span class="badge neu" style="margin-left:auto">EN · বাং</span>
+                </div>
+                <h2>Welcome back</h2>
+                <p class="sub">Sign in to your company workspace.</p>
+                <form>
+                  <div class="field"><label>Work email</label><div class="inp-w"><i data-lucide="mail"></i><input class="inp" value="rahim@meghnamart.com" /></div></div>
+                  <div class="field"><label>Password</label><div class="inp-w"><i data-lucide="lock"></i><input class="inp" type="password" value="password" /><span class="tail"><i data-lucide="eye"></i></span></div></div>
+                  <div class="remember">
+                    <span class="cb"><span class="box"><i data-lucide="check"></i></span> Keep me signed in</span>
+                    <span class="link">Forgot password?</span>
+                  </div>
+                  <button class="bt pri" type="button" style="width:100%">Sign in <i data-lucide="arrow-right"></i></button>
+                </form>
+
+                <div class="pnl" style="margin-top:10px;padding:8px 10px;border-style:dashed">
+                  <div class="between"><div><b style="font-size:9.5px;color:var(--acc-ink)">Try the demo store</b><div class="tiny dim">admin@veltory.app · Admin@123</div></div><button class="bt sm">Fill</button></div>
+                </div>
+
+                <div class="auth-social"><span class="hr"></span><span>or continue with</span><span class="hr"></span></div>
+                <button class="fb" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.95h-1.51c-1.49 0-1.95.93-1.95 1.88v2.28h3.32l-.53 3.49h-2.79V24C19.61 23.1 24 18.1 24 12.07Z"/></svg>
+                  Continue with Facebook
+                </button>
+                <p class="auth-foot">New to Veltory? <b>Create a company account</b></p>
+              </div>
+            </div>
+
+            <div class="auth-right">
+              <div class="auth-art">
+                <div class="auth-tile t1">
+                  <small>Stock value</small>
+                  <div class="big">৳8,42,600</div>
+                  <div class="ln g" style="width:70%;margin-top:10px"></div>
+                  <div class="ln" style="width:90%"></div>
+                  <div class="ln" style="width:55%"></div>
+                </div>
+                <div class="auth-tile t2">
+                  <small>Forecast · next 7d</small>
+                  <div class="big" style="color:#7dd3fc">+18.4%</div>
+                  <div class="ln g" style="width:80%;margin-top:10px"></div>
+                  <div class="ln" style="width:60%"></div>
+                </div>
+                <div class="auth-tile t3">
+                  <small>Expiring</small>
+                  <div class="big" style="font-size:18px">5 batches</div>
+                  <div class="ln" style="width:70%;margin-top:8px"></div>
+                </div>
+              </div>
+              <div class="auth-quote">
+                <p>“I stopped guessing how much rice to order. The Monday report tells me in one page.”</p>
+                <div class="who">
+                  <span class="av">RH</span>
+                  <div><b>Rahim Hossain</b><small>Owner · Meghna Mart, Dhaka</small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <!-- 03 register -->
+      <figure style="margin:0">
+        <figcaption class="frame-cap"><span class="dot"></span><b>Create company account</b><span class="muted">· onboarding</span><em>1440 × 900</em></figcaption>
+        <div class="frame-body desktop">
+          <div class="auth">
+            <div class="auth-left">
+              <div class="auth-form">
+                <div class="auth-brand">
+                  <img class="brand-full" src="assets/logo-veltory.png" alt="Veltory" />
+                </div>
+                <div class="steps">
+                  <span class="step on"><span class="n">1</span> Company</span>
+                  <span class="bar"></span>
+                  <span class="step"><span class="n">2</span> Products</span>
+                  <span class="bar"></span>
+                  <span class="step"><span class="n">3</span> Sell</span>
+                </div>
+                <h2 style="font-size:23px">Start your workspace</h2>
+                <p class="sub">14 days free. No card, no setup fee.</p>
+                <form style="gap:9px">
+                  <div class="field"><label>Company name</label><input class="inp" placeholder="Meghna Mart" /></div>
+                  <div class="field"><label>Company ID / trade licence</label><input class="inp mono" placeholder="TRAD/DNCC/024819" /></div>
+                  <div class="field"><label>Work email</label><div class="inp-w"><i data-lucide="mail"></i><input class="inp" placeholder="you@company.com" /></div></div>
+                  <div class="demo-row" style="gap:8px">
+                    <div class="field" style="flex:1"><label>Password</label><input class="inp" type="password" placeholder="8+ characters" /></div>
+                    <div class="field" style="flex:1"><label>Confirm</label><input class="inp" type="password" placeholder="Repeat" /></div>
+                  </div>
+                  <div class="remember" style="justify-content:flex-start;gap:6px">
+                    <span class="box"><i data-lucide="check"></i></span>
+                    <span>I agree to the Terms and Privacy Policy</span>
+                  </div>
+                  <button class="bt pri" type="button" style="width:100%;height:38px">Create workspace <i data-lucide="arrow-right"></i></button>
+                </form>
+                <div class="auth-social"><span class="hr"></span><span>or sign up with</span><span class="hr"></span></div>
+                <button class="fb" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.95h-1.51c-1.49 0-1.95.93-1.95 1.88v2.28h3.32l-.53 3.49h-2.79V24C19.61 23.1 24 18.1 24 12.07Z"/></svg>
+                  Sign up with Facebook
+                </button>
+                <p class="auth-foot">Already have an account? <b>Sign in</b></p>
+              </div>
+            </div>
+
+            <div class="auth-right">
+              <div style="max-width:400px;margin-bottom:30px">
+                <span class="lp-badge" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#c7d2fe">Everything included</span>
+                <h3 style="font-family:var(--display);font-size:30px;letter-spacing:-1.1px;line-height:1.15;margin:16px 0 0;color:#e9edf8">Your shop, finally<br />on autopilot.</h3>
+              </div>
+              <div class="checks">
+                <div class="check"><i data-lucide="check-circle-2"></i><span><b>Unlimited products</b> with expiry batches and barcodes</span></div>
+                <div class="check"><i data-lucide="check-circle-2"></i><span><b>AI weekly report</b> with restock priorities</span></div>
+                <div class="check"><i data-lucide="check-circle-2"></i><span><b>Multi-branch</b> stock transfers and staff roles</span></div>
+                <div class="check"><i data-lucide="check-circle-2"></i><span><b>Offline POS</b> that syncs when the internet returns</span></div>
+                <div class="check"><i data-lucide="check-circle-2"></i><span><b>English &amp; বাংলা</b>, dark and light mode</span></div>
+              </div>
+              <div style="display:flex;gap:10px;margin-top:26px">
+                <div class="auth-tile" style="position:static;width:auto;flex:1;transform:none;padding:12px">
+                  <small>Setup time</small><div class="big" style="font-size:20px">2 min</div>
+                </div>
+                <div class="auth-tile" style="position:static;width:auto;flex:1;transform:none;padding:12px">
+                  <small>Free trial</small><div class="big" style="font-size:20px">14 days</div>
+                </div>
+                <div class="auth-tile" style="position:static;width:auto;flex:1;transform:none;padding:12px">
+                  <small>Card needed</small><div class="big" style="font-size:20px">No</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <!-- 04 dashboard -->
+      <figure style="margin:0">
+        <figcaption class="frame-cap"><span class="dot"></span><b>Dashboard</b><span class="muted">· admin home</span><em>1440 × 900</em></figcaption>
+        <div class="frame-body desktop">
+          <div class="scr">
+            <aside class="sc-side">
+              <div class="sc-brand"><img class="brand-mark" src="assets/logo-veltory-mark.png" alt="" /><b>Vel<span>tory</span></b></div>
+              <div class="sc-ws"><small>Workspace</small><b>Meghna Mart <i>· Gulshan</i></b></div>
+              <nav class="sc-nav">
+                <a class="on"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+                <a><i data-lucide="package"></i> Products <span class="cnt">6</span></a>
+                <a><i data-lucide="scan-line"></i> Point of sale</a>
+                <a><i data-lucide="truck"></i> Suppliers</a>
+                <a><i data-lucide="git-branch"></i> Branches</a>
+                <span class="lbl">Intelligence</span>
+                <a><i data-lucide="bar-chart-3"></i> Reports</a>
+                <a><i data-lucide="sparkles"></i> AI assistant</a>
+                <a><i data-lucide="history"></i> Activity</a>
+              </nav>
+              <div class="sc-promo">
+                <i data-lucide="sparkles"></i>
+                <b>Weekly brief is ready</b>
+                <p>3 products need restocking before Friday.</p>
+                <span class="lnk">Read report <i data-lucide="arrow-right"></i></span>
+              </div>
+              <div class="sc-user"><span class="av">RH</span><div><b>Rahim Hossain</b><small>Admin</small></div><span class="out"><i data-lucide="log-out"></i></span></div>
+            </aside>
+
+            <div class="sc-main">
+              <header class="sc-top">
+                <div class="sc-crumb"><span>Veltory</span><span class="sep">/</span><b>Dashboard</b></div>
+                <div class="sc-top-actions">
+                  <span class="badge ok"><i data-lucide="wifi"></i> Online</span>
+                  <button class="bt icon"><i data-lucide="languages"></i></button>
+                  <button class="bt icon"><i data-lucide="sun"></i></button>
+                  <button class="bt icon"><i data-lucide="bell"></i></button>
+                  <span class="av" style="width:28px;height:28px;border-radius:8px;background:linear-gradient(140deg,#6366f1,#a855f7);display:grid;place-items:center;font-size:9px;font-weight:800;color:#fff">RH</span>
+                </div>
+              </header>
+
+              <div class="sc-body">
+                <div class="sc-ph">
+                  <div>
+                    <span class="eyebrow2">Sunday, 29 November</span>
+                    <h1>Good morning, Rahim</h1>
+                    <p>Gulshan &amp; Dhanmondi trading · synced 2 min ago</p>
+                  </div>
+                  <div class="sc-actions">
+                    <button class="bt"><i data-lucide="download"></i> Export</button>
+                    <button class="bt"><i data-lucide="sparkles"></i> AI brief</button>
+                    <button class="bt pri"><i data-lucide="scan-line"></i> New sale</button>
+                  </div>
+                </div>
+
+                <div class="kpis">
+                  <div class="st i">
+                    <div class="st-top"><span class="st-ic"><i data-lucide="boxes"></i></span><span class="st-lbl">Stock value</span></div>
+                    <div class="st-val">৳8.42L</div>
+                    <div class="st-hint"><b>+4.2%</b> · 142 products</div>
+                  </div>
+                  <div class="st c">
+                    <div class="st-top"><span class="st-ic"><i data-lucide="trending-up"></i></span><span class="st-lbl">Revenue 30d</span></div>
+                    <div class="st-val">৳3.14L</div>
+                    <div class="st-hint"><b>+12.8%</b> · 412 orders</div>
+                  </div>
+                  <div class="st e">
+                    <div class="st-top"><span class="st-ic"><i data-lucide="wallet"></i></span><span class="st-lbl">Profit 30d</span></div>
+                    <div class="st-val">৳97.4K</div>
+                    <div class="st-hint"><b>31.4%</b> margin</div>
+                  </div>
+                  <div class="st a">
+                    <div class="st-top"><span class="st-ic"><i data-lucide="triangle-alert"></i></span><span class="st-lbl">Low stock</span></div>
+                    <div class="st-val">06</div>
+                    <div class="st-hint">5 batches expiring</div>
+                  </div>
+                </div>
+
+                <div class="dash-grid" style="height:296px">
+                  <div class="pnl">
+                    <div class="pnl-h">
+                      <div><h3>Sales &amp; demand forecast</h3><p>Last 30 days · daily revenue</p></div>
+                      <div class="right"><span class="badge info">৳3.14L</span><span class="badge neu"><i data-lucide="sparkles"></i> AI</span></div>
+                    </div>
+                    <div class="pnl-b chart-wrap">
+                      <svg viewBox="0 0 640 210" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="dashArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#818cf8" stop-opacity=".42"/><stop offset="1" stop-color="#818cf8" stop-opacity="0"/></linearGradient>
+                          <linearGradient id="dashLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+                        </defs>
+                        <g stroke="rgba(148,163,184,.18)" stroke-dasharray="3 5">
+                          <line x1="0" y1="36" x2="640" y2="36"/><line x1="0" y1="82" x2="640" y2="82"/>
+                          <line x1="0" y1="128" x2="640" y2="128"/><line x1="0" y1="174" x2="640" y2="174"/>
+                        </g>
+                        <path d="M0 150 C40 146 60 130 90 132 C120 134 140 112 175 116 C210 120 230 96 265 100 C300 104 320 82 355 86 C390 90 410 66 445 70 C480 74 500 52 535 58 C570 64 590 42 620 38 L620 174 L0 174 Z" fill="url(#dashArea)"/>
+                        <path d="M0 150 C40 146 60 130 90 132 C120 134 140 112 175 116 C210 120 230 96 265 100 C300 104 320 82 355 86 C390 90 410 66 445 70" fill="none" stroke="url(#dashLine)" stroke-width="2.6" stroke-linecap="round"/>
+                        <path d="M445 70 C480 74 500 52 535 58 C570 64 590 42 620 38" fill="none" stroke="#c084fc" stroke-width="2.6" stroke-dasharray="5 5" stroke-linecap="round"/>
+                        <line x1="445" y1="10" x2="445" y2="174" stroke="rgba(192,132,252,.35)" stroke-dasharray="3 4"/>
+                        <circle cx="445" cy="70" r="4" fill="#c084fc" stroke="#05070f" stroke-width="2"/>
+                        <text x="452" y="24" fill="#c084fc" font-size="9" font-weight="700" font-family="Inter">today</text>
+                        <g fill="#93a0bd" font-size="9" font-family="Inter">
+                          <text x="0" y="200">01 Nov</text><text x="112" y="200">06 Nov</text><text x="228" y="200">12 Nov</text>
+                          <text x="344" y="200">18 Nov</text><text x="458" y="200">24 Nov</text><text x="596" y="200">30 Nov</text>
+                        </g>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <div class="pnl">
+                    <div class="pnl-h"><div><h3>Category mix</h3><p>Stock value by category</p></div></div>
+                    <div class="pnl-b" style="display:flex;align-items:center;gap:14px">
+                      <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
+                        <g transform="rotate(-90 66 66)" fill="none" stroke-width="13">
+                          <circle cx="66" cy="66" r="52" stroke="rgba(148,163,184,.14)"/>
+                          <circle cx="66" cy="66" r="52" stroke="#818cf8" stroke-dasharray="124 203" stroke-linecap="round"/>
+                          <circle cx="66" cy="66" r="52" stroke="#7dd3fc" stroke-dasharray="88 239" stroke-dashoffset="-128" stroke-linecap="round"/>
+                          <circle cx="66" cy="66" r="52" stroke="#c084fc" stroke-dasharray="59 268" stroke-dashoffset="-220" stroke-linecap="round"/>
+                          <circle cx="66" cy="66" r="52" stroke="#34d399" stroke-dasharray="39 288" stroke-dashoffset="-283" stroke-linecap="round"/>
+                        </g>
+                        <text x="66" y="62" text-anchor="middle" fill="#e9edf8" font-size="15" font-weight="700" font-family="Space Grotesk">৳8.4L</text>
+                        <text x="66" y="76" text-anchor="middle" fill="#93a0bd" font-size="8" font-family="Inter">total value</text>
+                      </svg>
+                      <div style="flex:1;display:flex;flex-direction:column;gap:7px">
+                        <div class="between tiny"><span class="row" style="gap:6px"><i style="width:7px;height:7px;border-radius:2px;background:#818cf8;display:inline-block"></i> Grocery</span><b>38%</b></div>
+                        <div class="between tiny"><span class="row" style="gap:6px"><i style="width:7px;height:7px;border-radius:2px;background:#7dd3fc;display:inline-block"></i> Beverages</span><b>27%</b></div>
+                        <div class="between tiny"><span class="row" style="gap:6px"><i style="width:7px;height:7px;border-radius:2px;background:#c084fc;display:inline-block"></i> Pharmacy</span><b>18%</b></div>
+                        <div class="between tiny"><span class="row" style="gap:6px"><i style="width:7px;height:7px;border-radius:2px;background:#34d399;display:inline-block"></i> Dairy</span><b>12%</b></div>
+                        <div class="between tiny"><span class="row" style="gap:6px"><i style="width:7px;height:7px;border-radius:2px;background:#64748b;display:inline-block"></i> Other</span><b>5%</b></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dash-grid" style="grid-template-columns:1.15fr 1fr 1.15fr;flex:1;min-height:0">
+                  <div class="pnl" style="display:flex;flex-direction:column">
+                    <div class="pnl-h"><div><h3>Restock priorities</h3><p>Below reorder level</p></div><div class="right"><span class="link">View all <i data-lucide="arrow-up-right"></i></span></div></div>
+                    <div class="pnl-b" style="flex:1;overflow:hidden">
+                      <div class="list">
+                        <div class="li"><span class="thumb"><i data-lucide="milk"></i></span><div class="grow"><div class="nm">Fresh Milk 1L</div><div class="mt">BEV-001 · reorder 24</div></div><div class="rt"><span class="badge dng">6 left</span></div></div>
+                        <div class="li"><span class="thumb"><i data-lucide="droplet"></i></span><div class="grow"><div class="nm">Olive Oil 500ml</div><div class="mt">GRC-018 · reorder 12</div></div><div class="rt"><span class="badge dng">0 left</span></div></div>
+                        <div class="li"><span class="thumb"><i data-lucide="cookie"></i></span><div class="grow"><div class="nm">Chocolate Cookies</div><div class="mt">SNK-004 · reorder 30</div></div><div class="rt"><span class="badge warn">9 left</span></div></div>
+                        <div class="li"><span class="thumb"><i data-lucide="cup-soda"></i></span><div class="grow"><div class="nm">Coca-Cola 500ml</div><div class="mt">BEV-009 · reorder 48</div></div><div class="rt"><span class="badge warn">14 left</span></div></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="pnl" style="display:flex;flex-direction:column">
+                    <div class="pnl-h"><div><h3>Expiring soon</h3><p>Next 30 days</p></div><div class="right"><span class="badge warn">5</span></div></div>
+                    <div class="pnl-b" style="flex:1;overflow:hidden">
+                      <div class="list">
+                        <div class="li"><span class="thumb" style="color:var(--amber);border-color:rgba(251,191,36,.28);background:rgba(251,191,36,.1)"><i data-lucide="clock"></i></span><div class="grow"><div class="nm">Greek Yogurt</div><div class="mt">18 units · 12 Dec</div></div><div class="rt"><span class="badge dng">2d</span></div></div>
+                        <div class="li"><span class="thumb" style="color:var(--amber);border-color:rgba(251,191,36,.28);background:rgba(251,191,36,.1)"><i data-lucide="clock"></i></span><div class="grow"><div class="nm">Fresh Milk 1L</div><div class="mt">24 units · 15 Dec</div></div><div class="rt"><span class="badge dng">5d</span></div></div>
+                        <div class="li"><span class="thumb" style="color:var(--amber);border-color:rgba(251,191,36,.28);background:rgba(251,191,36,.1)"><i data-lucide="clock"></i></span><div class="grow"><div class="nm">Butter 200g</div><div class="mt">12 units · 20 Dec</div></div><div class="rt"><span class="badge warn">10d</span></div></div>
+                        <div class="li"><span class="thumb" style="color:var(--amber);border-color:rgba(251,191,36,.28);background:rgba(251,191,36,.1)"><i data-lucide="clock"></i></span><div class="grow"><div class="nm">Orange Juice 1L</div><div class="mt">9 units · 26 Dec</div></div><div class="rt"><span class="badge warn">16d</span></div></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="pnl ai-brief" style="display:flex;flex-direction:column">
+                    <div class="pnl-h">
+                      <div class="row" style="gap:7px"><span class="st-ic" style="width:24px;height:24px;color:var(--cyan);border-color:rgba(125,211,252,.3);background:rgba(125,211,252,.1)"><i data-lucide="sparkles"></i></span><div><h3>AI action plan</h3><p>Generated 08:00 today</p></div></div>
+                    </div>
+                    <div class="pnl-b" style="flex:1;overflow:hidden">
+                      <div class="list">
+                        <div class="li"><span class="dot"></span><p><b>Reorder milk &amp; oil today.</b> Stockout risk in 2 days, ৳4,200 lost sales projected.</p></div>
+                        <div class="li"><span class="dot"></span><p><b>Discount yogurt 25%.</b> 18 units expire in 48 hours.</p></div>
+                        <div class="li"><span class="dot"></span><p><b>Move 40 units of rice</b> from Dhanmondi — Gulshan sells 3× faster.</p></div>
+                      </div>
+                      <div class="row" style="margin-top:8px;gap:6px">
+                        <button class="bt sm pri">Create 3 POs</button>
+                        <button class="bt sm"><i data-lucide="message-circle"></i> Ask AI</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <!-- 05 products -->
+      <figure style="margin:0">
+        <figcaption class="frame-cap"><span class="dot"></span><b>Products</b><span class="muted">· catalogue &amp; stock</span><em>1440 × 900</em></figcaption>
+        <div class="frame-body desktop">
+          <div class="scr">
+            <aside class="sc-side">
+              <div class="sc-brand"><img class="brand-mark" src="assets/logo-veltory-mark.png" alt="" /><b>Vel<span>tory</span></b></div>
+              <div class="sc-ws"><small>Workspace</small><b>Meghna Mart <i>· Gulshan</i></b></div>
+              <nav class="sc-nav">
+                <a><i data-lucide="layout-dashboard"></i> Dashboard</a>
+                <a class="on"><i data-lucide="package"></i> Products <span class="cnt">6</span></a>
+                <a><i data-lucide="scan-line"></i> Point of sale</a>
+                <a><i data-lucide="truck"></i> Suppliers</a>
+                <a><i data-lucide="git-branch"></i> Branches</a>
+                <span class="lbl">Intelligence</span>
+                <a><i data-lucide="bar-chart-3"></i> Reports</a>
+                <a><i data-lucide="sparkles"></i> AI assistant</a>
+                <a><i data-lucide="history"></i> Activity</a>
+              </nav>
+              <div class="sc-promo"><i data-lucide="scan-line"></i><b>Scan to add</b><p>Point your camera at a barcode to create a product in seconds.</p><span class="lnk">Open scanner <i data-lucide="arrow-right"></i></span></div>
+              <div class="sc-user"><span class="av">RH</span><div><b>Rahim Hossain</b><small>Admin</small></div><span class="out"><i data-lucide="log-out"></i></span></div>
+            </aside>
+
+            <div class="sc-main">
+              <header class="sc-top">
+                <div class="sc-crumb"><span>Veltory</span><span class="sep">/</span><b>Products</b></div>
+                <div class="sc-top-actions">
+                  <span class="badge ok"><i data-lucide="wifi"></i> Online</span>
+                  <button class="bt icon"><i data-lucide="languages"></i></button>
+                  <button class="bt icon"><i data-lucide="sun"></i></button>
+                  <button class="bt icon"><i data-lucide="bell"></i></button>
+                  <span class="av" style="width:28px;height:28px;border-radius:8px;background:linear-gradient(140deg,#6366f1,#a855f7);display:grid;place-items:center;font-size:9px;font-weight:800;color:#fff">RH</span>
+                </div>
+              </header>
+
+              <div class="sc-body">
+                <div class="sc-ph">
+                  <div><span class="eyebrow2">Catalogue</span><h1>Products</h1><p>142 active · 6 below reorder level · 5 expiring</p></div>
+                  <div class="sc-actions">
+                    <button class="bt"><i data-lucide="download"></i> Export CSV</button>
+                    <button class="bt"><i data-lucide="scan-line"></i> Scan barcode</button>
+                    <button class="bt pri"><i data-lucide="plus"></i> Add product</button>
+                  </div>
+                </div>
+
+                <div class="toolbar">
+                  <div class="inp-w"><i data-lucide="search"></i><input class="inp" placeholder="Search name, SKU or barcode…" /></div>
+                  <span class="chip on">All <b style="font-weight:800">142</b></span>
+                  <span class="chip">Grocery</span>
+                  <span class="chip">Beverages</span>
+                  <span class="chip">Dairy</span>
+                  <span class="chip">Pharmacy</span>
+                  <span class="chip" style="margin-left:auto;border-color:rgba(251,191,36,.35);color:var(--amber)"><i data-lucide="triangle-alert"></i> Low stock 6</span>
+                  <button class="bt icon"><i data-lucide="sliders-horizontal"></i></button>
+                </div>
+
+                <div class="pnl" style="flex:1;display:flex;flex-direction:column;min-height:0">
+                  <table class="tbl prod-tbl">
+                    <thead><tr><th style="width:30%">Product</th><th>Category</th><th style="width:130px">Stock</th><th>Cost</th><th>Price</th><th>Expiry</th><th>Status</th><th></th></tr></thead>
+                    <tbody>
+                      <tr>
+                        <td><div class="cell"><span class="thumb"><i data-lucide="milk"></i></span><div><b class="name">Fresh Milk 1L</b><span class="sub">BEV-001 · 8941100501236</span></div></div></td>
+                        <td><span class="chip" style="padding:2px 7px">Dairy</span></td>
+                        <td><div class="stock-cell"><div class="row"><b>6</b><span>/ 40</span></div><div class="meter dng"><i style="width:15%"></i></div></div></td>
+                        <td class="mono muted">৳78</td><td class="mono"><b>৳95</b></td><td class="tiny muted">12 Dec 2026</td><td><span class="badge dng">Low</span></td>
+                        <td><i data-lucide="more-horizontal" style="color:var(--dim)"></i></td>
+                      </tr>
+                      <tr>
+                        <td><div class="cell"><span class="thumb"><i data-lucide="pill"></i></span><div><b class="name">Paracetamol 500mg</b><span class="sub">PHR-014 · 8941100507712</span></div></div></td>
+                        <td><span class="chip" style="padding:2px 7px">Pharmacy</span></td>
+                        <td><div class="stock-cell"><div class="row"><b>184</b><span>/ 200</span></div><div class="meter ok"><i style="width:92%"></i></div></div></td>
+                        <td class="mono muted">৳1.80</td><td class="mono"><b>৳2.50</b></td><td class="tiny muted">04 Mar 2028</td><td><span class="badge ok">In stock</span></td>
+                        <td><i data-lucide="more-horizontal" style="color:var(--dim)"></i></td>
+                      </tr>
+                      <tr>
+                        <td><div class="cell"><span class="thumb"><i data-lucide="wheat"></i></span><div><b class="name">Basmati Rice 5kg</b><span class="sub">GRC-006 · 8941100503341</span></div></div></td>
+                        <td><span class="chip" style="padding:2px 7px">Grocery</span></td>
+                        <td><div class="stock-cell"><div class="row"><b>28</b><span>/ 60</span></div><div class="meter warn"><i style="width:47%"></i></div></div></td>
+                        <td class="mono muted">৳640</td><td class="mono"><b>৳780</b></td><td class="tiny muted">20 Aug 2027</td><td><span class="badge info">Restock</span></td>
+                        <td><i data-lucide="more-horizontal" style="color:var(--dim)"></i></td>
+                      </tr>
+                      <tr>
+                        <td><div class="cell"><span class="thumb"><i data-lucide="droplet"></i></span><div><b class="name">Olive Oil 500ml</b><span class="sub">GRC-018 · 8941100509982</span></div></div></td>
+                        <td><span class="chip" style="padding:2px 7px">Grocery</span></td>
+                        <td><div class="stock-cell"><div class="row"><b>0</b><span>/ 24</span></div><div class="meter dng"><i style="width:2%"></i></div></div></td>
+                        <td class="mono muted">৳520</td><td class="mono"><b>৳690</b></td><td class="tiny muted">18 Sep 2027</td><td><span class="badge dng">Out</span></td>
+                        <td><i data-lucide="more-horizontal" style="color:var(--dim)"></i></td>
+                      </tr>
+                      <tr>
+                        <td><div class="cell"><span class="thumb"><i data-lucide="ice-cream-bowl"></i></span><div><b class="name">Greek Yogurt 400g</b><span class="sub">DRY-003 · 8941100504417</span></div></div></td>
+                        <td><span class="chip" style="padding:2px 7px">Dairy</span></td>
+                        <td><div class="stock-cell"><div class="row"><b>18</b><span>/ 30</span></div><div class="meter warn"><i style="width:60%"></i></div></div></td>
+                        <td class="mono muted">৳105</td><td class="mono"><b>৳140</b></td><td class="tiny" style="color:var(--rose)">12 Dec 2026</td><td><span class="badge warn">2d left</span></td>
+                        <td><i data-lucide="more-horizontal" style="color:var(--dim)"></i></td>
+                      </tr>
+                      <tr>
+                        <td><div class="cell"><span class="thumb"><i data-lucide="cup-soda"></i></span><div><b class="name">Coca-Cola 500ml</b><span class="sub">BEV-009 · 8941100502287</span></div></div></td>
+                        <td><span class="chip" style="padding:2px 7px">Beverages</span></td>
+                        <td><div class="stock-cell"><div class="row"><b>14</b><span>/ 48</span></div><div class="meter dng"><i style="width:29%"></i></div></div></td>
+                        <td class="mono muted">৳28</td><td class="mono"><b>৳40</b></td><td class="tiny muted">14 Jun 2027</td><td><span class="badge warn">Low</span></td>
+                        <td><i data-lucide="more-horizontal" style="color:var(--dim)"></i></td>
+                      </tr>
+                      <tr>
+                        <td><div class="cell"><span class="thumb"><i data-lucide="spray-can"></i></span><div><b class="name">Hand Sanitizer 250ml</b><span class="sub">PHR-022 · 8941100506614</span></div></div></td>
+                        <td><span class="chip" style="padding:2px 7px">Pharmacy</span></td>
+                        <td><div class="stock-cell"><div class="row"><b>64</b><span>/ 80</span></div><div class="meter ok"><i style="width:80%"></i></div></div></td>
+                        <td class="mono muted">৳95</td><td class="mono"><b>৳135</b></td><td class="tiny muted">30 May 2028</td><td><span class="badge ok">In stock</span></td>
+                        <td><i data-lucide="more-horizontal" style="color:var(--dim)"></i></td>
+                      </tr>
+                      <tr>
+                        <td><div class="cell"><span class="thumb"><i data-lucide="egg"></i></span><div><b class="name">Farm Eggs (12 pcs)</b><span class="sub">DRY-011 · 8941100501129</span></div></div></td>
+                        <td><span class="chip" style="padding:2px 7px">Dairy</span></td>
+                        <td><div class="stock-cell"><div class="row"><b>42</b><span>/ 50</span></div><div class="meter ok"><i style="width:84%"></i></div></div></td>
+                        <td class="mono muted">৳108</td><td class="mono"><b>৳130</b></td><td class="tiny muted">08 Dec 2026</td><td><span class="badge ok">In stock</span></td>
+                        <td><i data-lucide="more-horizontal" style="color:var(--dim)"></i></td>
+                      </tr>
+                      <tr>
+                        <td><div class="cell"><span class="thumb"><i data-lucide="coffee"></i></span><div><b class="name">Nescafé Classic 100g</b><span class="sub">BEV-031 · 8941100507781</span></div></div></td>
+                        <td><span class="chip" style="padding:2px 7px">Beverages</span></td>
+                        <td><div class="stock-cell"><div class="row"><b>36</b><span>/ 40</span></div><div class="meter ok"><i style="width:90%"></i></div></div></td>
+                        <td class="mono muted">৳420</td><td class="mono"><b>৳495</b></td><td class="tiny muted">22 Jan 2028</td><td><span class="badge ok">In stock</span></td>
+                        <td><i data-lucide="more-horizontal" style="color:var(--dim)"></i></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <div class="between" style="padding:8px 13px;border-top:1px solid var(--line);margin-top:auto">
+                    <span class="tiny dim">Showing 1–9 of 142 products</span>
+                    <div class="row" style="gap:4px">
+                      <button class="bt sm icon" style="width:26px"><i data-lucide="chevron-left"></i></button>
+                      <button class="bt sm" style="background:rgba(129,140,248,.16);border-color:rgba(129,140,248,.4);color:var(--acc-ink)">1</button>
+                      <button class="bt sm">2</button><button class="bt sm">3</button>
+                      <button class="bt sm icon" style="width:26px"><i data-lucide="chevron-right"></i></button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dash-grid b" style="grid-template-columns:1fr 1fr 1fr 1fr;height:112px">
+                  <div class="pnl" style="padding:11px 13px">
+                    <div class="row"><span class="st-ic" style="color:var(--emerald);border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.1)"><i data-lucide="package-check"></i></span><div><div class="tiny muted">Healthy stock</div><b style="font-family:var(--display);font-size:18px">129 products</b></div></div>
+                  </div>
+                  <div class="pnl" style="padding:11px 13px">
+                    <div class="row"><span class="st-ic" style="color:var(--amber);border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.1)"><i data-lucide="triangle-alert"></i></span><div><div class="tiny muted">Needs attention</div><b style="font-family:var(--display);font-size:18px">6 low · 5 expiring</b></div></div>
+                  </div>
+                  <div class="pnl" style="padding:11px 13px">
+                    <div class="row"><span class="st-ic" style="color:var(--indigo);border-color:rgba(129,140,248,.3);background:rgba(129,140,248,.12)"><i data-lucide="archive"></i></span><div><div class="tiny muted">Dead stock capital</div><b style="font-family:var(--display);font-size:18px">৳34,200</b></div></div>
+                  </div>
+                  <div class="pnl" style="padding:11px 13px">
+                    <div class="row"><span class="st-ic" style="color:var(--rose);border-color:rgba(251,113,133,.3);background:rgba(251,113,133,.1)"><i data-lucide="package-x"></i></span><div><div class="tiny muted">Damaged &amp; returned</div><b style="font-family:var(--display);font-size:18px">৳4,120 <span class="tiny dim">· 12 units</span></b></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <!-- 06 POS -->
+      <figure style="margin:0">
+        <figcaption class="frame-cap"><span class="dot"></span><b>Point of sale</b><span class="muted">· barcode checkout</span><em>1440 × 900</em></figcaption>
+        <div class="frame-body desktop">
+          <div class="scr">
+            <aside class="sc-side">
+              <div class="sc-brand"><img class="brand-mark" src="assets/logo-veltory-mark.png" alt="" /><b>Vel<span>tory</span></b></div>
+              <div class="sc-ws"><small>Selling from</small><b>Gulshan <i>· register 1</i></b></div>
+              <nav class="sc-nav">
+                <a><i data-lucide="layout-dashboard"></i> Dashboard</a>
+                <a><i data-lucide="package"></i> Products</a>
+                <a class="on"><i data-lucide="scan-line"></i> Point of sale</a>
+                <a><i data-lucide="truck"></i> Suppliers</a>
+                <a><i data-lucide="git-branch"></i> Branches</a>
+                <span class="lbl">Intelligence</span>
+                <a><i data-lucide="bar-chart-3"></i> Reports</a>
+                <a><i data-lucide="sparkles"></i> AI assistant</a>
+                <a><i data-lucide="history"></i> Activity</a>
+              </nav>
+              <div class="sc-promo"><i data-lucide="wifi-off"></i><b>Offline ready</b><p>Sales queue locally and sync the moment you reconnect.</p><span class="lnk">How it works <i data-lucide="arrow-right"></i></span></div>
+              <div class="sc-user"><span class="av">SK</span><div><b>Sadia Khatun</b><small>Staff · cashier</small></div><span class="out"><i data-lucide="log-out"></i></span></div>
+            </aside>
+
+            <div class="sc-main">
+              <header class="sc-top">
+                <div class="sc-crumb"><span>POS</span><span class="sep">/</span><b>New sale</b><span class="badge neu" style="margin-left:6px">#0142</span></div>
+                <div class="sc-top-actions">
+                  <span class="badge ok"><i data-lucide="wifi"></i> Online</span>
+                  <button class="bt sm"><i data-lucide="pause"></i> Hold</button>
+                  <button class="bt sm"><i data-lucide="receipt-text"></i> Recent</button>
+                  <button class="bt sm icon"><i data-lucide="maximize"></i></button>
+                </div>
+              </header>
+
+              <div class="pos">
+                <div class="pos-left">
+                  <div class="row" style="gap:8px">
+                    <div class="inp-w" style="flex:1"><i data-lucide="search"></i><input class="inp" placeholder="Scan barcode or search products…" style="height:36px" /><span class="tail"><span class="c-kbd">F2</span></span></div>
+                    <button class="bt pri" style="height:36px"><i data-lucide="scan-line"></i> Scan</button>
+                  </div>
+                  <div class="row" style="gap:6px;flex-wrap:wrap">
+                    <span class="chip on">All items</span>
+                    <span class="chip">Grocery</span><span class="chip">Beverages</span><span class="chip">Dairy</span><span class="chip">Pharmacy</span><span class="chip">Snacks</span>
+                    <span class="tiny dim" style="margin-left:auto">Tap a product to add · <b style="color:var(--acc-ink)">F2</b> scan</span>
+                  </div>
+
+                  <div class="pos-grid" style="grid-template-columns:repeat(3,1fr);flex:1">
+                    <div class="prod"><div class="prod-img"><i data-lucide="milk"></i><span class="stock-tag">6 left</span></div><b>Fresh Milk 1L</b><div class="prow"><span class="price">৳95</span><span class="add"><i data-lucide="plus"></i></span></div></div>
+                    <div class="prod"><div class="prod-img"><i data-lucide="wheat"></i><span class="stock-tag">28 left</span></div><b>Basmati Rice 5kg</b><div class="prow"><span class="price">৳780</span><span class="add"><i data-lucide="plus"></i></span></div></div>
+                    <div class="prod"><div class="prod-img"><i data-lucide="cup-soda"></i><span class="stock-tag">14 left</span></div><b>Coca-Cola 500ml</b><div class="prow"><span class="price">৳40</span><span class="add"><i data-lucide="plus"></i></span></div></div>
+                    <div class="prod"><div class="prod-img"><i data-lucide="pill"></i><span class="stock-tag">184 left</span></div><b>Paracetamol 500mg</b><div class="prow"><span class="price">৳2.50</span><span class="add"><i data-lucide="plus"></i></span></div></div>
+                    <div class="prod"><div class="prod-img"><i data-lucide="egg"></i><span class="stock-tag">42 left</span></div><b>Farm Eggs (12 pcs)</b><div class="prow"><span class="price">৳130</span><span class="add"><i data-lucide="plus"></i></span></div></div>
+                    <div class="prod"><div class="prod-img"><i data-lucide="coffee"></i><span class="stock-tag">36 left</span></div><b>Nescafé Classic 100g</b><div class="prow"><span class="price">৳495</span><span class="add"><i data-lucide="plus"></i></span></div></div>
+                    <div class="prod"><div class="prod-img"><i data-lucide="droplet"></i><span class="stock-tag">0 left</span></div><b>Olive Oil 500ml</b><div class="prow"><span class="price">৳690</span><span class="add" style="background:var(--line2);color:var(--dim)"><i data-lucide="plus"></i></span></div></div>
+                    <div class="prod"><div class="prod-img"><i data-lucide="cookie"></i><span class="stock-tag">9 left</span></div><b>Chocolate Cookies</b><div class="prow"><span class="price">৳65</span><span class="add"><i data-lucide="plus"></i></span></div></div>
+                    <div class="prod"><div class="prod-img"><i data-lucide="ice-cream-bowl"></i><span class="stock-tag">18 left</span></div><b>Greek Yogurt 400g</b><div class="prow"><span class="price">৳140</span><span class="add"><i data-lucide="plus"></i></span></div></div>
+                    <div class="prod"><div class="prod-img"><i data-lucide="apple"></i><span class="stock-tag">52 left</span></div><b>Red Apple (kg)</b><div class="prow"><span class="price">৳210</span><span class="add"><i data-lucide="plus"></i></span></div></div>
+                    <div class="prod"><div class="prod-img"><i data-lucide="fish"></i><span class="stock-tag">11 left</span></div><b>Hilsa Fish (kg)</b><div class="prow"><span class="price">৳1,450</span><span class="add"><i data-lucide="plus"></i></span></div></div>
+                    <div class="prod"><div class="prod-img"><i data-lucide="spray-can"></i><span class="stock-tag">64 left</span></div><b>Hand Sanitizer 250ml</b><div class="prow"><span class="price">৳135</span><span class="add"><i data-lucide="plus"></i></span></div></div>
+                  </div>
+                </div>
+
+                <div class="pos-right">
+                  <div class="cart-h">
+                    <div class="between"><b>Current sale</b><span class="badge info">3 items</span></div>
+                    <div class="inp-w" style="margin-top:8px"><i data-lucide="user"></i><input class="inp" placeholder="Customer name / phone (optional)" style="height:30px;font-size:10px" /></div>
+                  </div>
+                  <div class="cart-lines">
+                    <div class="cart-line">
+                      <span class="thumb"><i data-lucide="milk"></i></span>
+                      <div class="grow"><div class="nm">Fresh Milk 1L</div><div class="mt">৳95 × 2</div></div>
+                      <div class="qty"><span>−</span><b>2</b><span>+</span></div>
+                      <div class="amt">৳190</div>
+                    </div>
+                    <div class="cart-line">
+                      <span class="thumb"><i data-lucide="wheat"></i></span>
+                      <div class="grow"><div class="nm">Basmati Rice 5kg</div><div class="mt">৳780 × 1</div></div>
+                      <div class="qty"><span>−</span><b>1</b><span>+</span></div>
+                      <div class="amt">৳780</div>
+                    </div>
+                    <div class="cart-line">
+                      <span class="thumb"><i data-lucide="egg"></i></span>
+                      <div class="grow"><div class="nm">Farm Eggs (12 pcs)</div><div class="mt">৳130 × 2</div></div>
+                      <div class="qty"><span>−</span><b>2</b><span>+</span></div>
+                      <div class="amt">৳260</div>
+                    </div>
+                    <div class="cart-line" style="border-bottom:0">
+                      <button class="bt sm" style="width:100%;justify-content:center;border-style:dashed"><i data-lucide="plus"></i> Add item / note</button>
+                    </div>
+                  </div>
+                  <div class="totals">
+                    <div class="tr"><span>Subtotal</span><b>৳1,230.00</b></div>
+                    <div class="tr"><span>Discount (5%)</span><b style="color:var(--emerald)">− ৳61.50</b></div>
+                    <div class="tr"><span>VAT (0%)</span><b>৳0.00</b></div>
+                    <div class="grand"><span>Total due</span><b>৳1,168.50</b></div>
+                  </div>
+                  <div class="pay">
+                    <div class="pay-opt on"><i data-lucide="banknote"></i> Cash</div>
+                    <div class="pay-opt"><i data-lucide="credit-card"></i> Card</div>
+                    <div class="pay-opt"><i data-lucide="smartphone"></i> bKash</div>
+                  </div>
+                  <div class="cart-actions">
+                    <button class="bt pri"><i data-lucide="check"></i> Charge ৳1,168.50</button>
+                    <div class="row" style="gap:6px">
+                      <button class="bt" style="flex:1"><i data-lucide="printer"></i> Print</button>
+                      <button class="bt" style="flex:1"><i data-lucide="file-text"></i> PDF</button>
+                      <button class="bt icon"><i data-lucide="trash-2"></i></button>
+                    </div>
+                  </div>
+                  <div class="offline-note"><i data-lucide="wifi" style="width:11px;height:11px"></i> Connected · stock will update instantly</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <!-- 07 assistant -->
+      <figure style="margin:0">
+        <figcaption class="frame-cap"><span class="dot"></span><b>AI assistant</b><span class="muted">· voice + chat over live stock</span><em>1440 × 900</em></figcaption>
+        <div class="frame-body desktop">
+          <div class="scr">
+            <aside class="sc-side">
+              <div class="sc-brand"><img class="brand-mark" src="assets/logo-veltory-mark.png" alt="" /><b>Vel<span>tory</span></b></div>
+              <div class="sc-ws"><small>Workspace</small><b>Meghna Mart <i>· Gulshan</i></b></div>
+              <nav class="sc-nav">
+                <a><i data-lucide="layout-dashboard"></i> Dashboard</a>
+                <a><i data-lucide="package"></i> Products</a>
+                <a><i data-lucide="scan-line"></i> Point of sale</a>
+                <a><i data-lucide="truck"></i> Suppliers</a>
+                <a><i data-lucide="git-branch"></i> Branches</a>
+                <span class="lbl">Intelligence</span>
+                <a><i data-lucide="bar-chart-3"></i> Reports</a>
+                <a class="on"><i data-lucide="sparkles"></i> AI assistant</a>
+                <a><i data-lucide="history"></i> Activity</a>
+              </nav>
+              <div class="sc-promo"><i data-lucide="mic"></i><b>Ask with your voice</b><p>Tap the mic and speak in English or বাংলা.</p><span class="lnk">Try “milk stock?” <i data-lucide="arrow-right"></i></span></div>
+              <div class="sc-user"><span class="av">RH</span><div><b>Rahim Hossain</b><small>Admin</small></div><span class="out"><i data-lucide="log-out"></i></span></div>
+            </aside>
+
+            <div class="sc-main">
+              <header class="sc-top">
+                <div class="sc-crumb"><span>Veltory</span><span class="sep">/</span><b>AI assistant</b></div>
+                <div class="sc-top-actions">
+                  <span class="badge ok"><i data-lucide="shield-check"></i> Live data</span>
+                  <span class="badge info"><i data-lucide="sparkles"></i> Rules engine</span>
+                  <button class="bt icon"><i data-lucide="trash-2"></i></button>
+                  <span class="av" style="width:28px;height:28px;border-radius:8px;background:linear-gradient(140deg,#6366f1,#a855f7);display:grid;place-items:center;font-size:9px;font-weight:800;color:#fff">RH</span>
+                </div>
+              </header>
+
+              <div class="chat">
+                <div class="chat-main">
+                  <div class="chat-log">
+                    <div class="msg ai">
+                      <span class="av"><i data-lucide="sparkles"></i></span>
+                      <div class="bubble">
+                        Good morning, Rahim. I read your live stock every morning. Ask me about any product, branch or number.
+                        <div class="src"><i data-lucide="database"></i> 142 products · 2 branches · synced 2 min ago</div>
+                      </div>
+                    </div>
+                    <div class="msg me">
+                      <span class="av">RH</span>
+                      <div class="bubble">Which products will run out this week?</div>
+                    </div>
+                    <div class="msg ai">
+                      <span class="av"><i data-lucide="sparkles"></i></span>
+                      <div class="bubble" style="max-width:560px">
+                        Three products will hit zero before Sunday at the current sell rate:
+                        <b>Fresh Milk</b> (2 days), <b>Olive Oil</b> (already out) and <b>Coca-Cola 500ml</b> (4 days).
+                        Milk is the expensive one — about <b>৳4,200</b> of lost sales if you wait.
+                        <div class="ans-card">
+                          <div class="between"><span>Projected stockout risk</span><span class="badge dng">High</span></div>
+                          <svg viewBox="0 0 320 58" aria-hidden="true">
+                            <defs><linearGradient id="riskLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fb7185"/><stop offset="1" stop-color="#fbbf24"/></linearGradient></defs>
+                            <path d="M0 12 C40 14 70 18 100 24 C130 30 160 34 200 42 C240 50 280 54 320 56" fill="none" stroke="url(#riskLine)" stroke-width="2.4" stroke-linecap="round"/>
+                            <line x1="200" y1="0" x2="200" y2="58" stroke="rgba(251,113,133,.3)" stroke-dasharray="3 4"/>
+                            <text x="205" y="12" fill="#fb7185" font-size="8" font-weight="700" font-family="Inter">today</text>
+                          </svg>
+                        </div>
+                        <div class="row" style="margin-top:8px;gap:6px">
+                          <button class="bt sm pri"><i data-lucide="shopping-cart"></i> Create purchase orders</button>
+                          <button class="bt sm">Show per branch</button>
+                        </div>
+                        <div class="src"><i data-lucide="database"></i> Live stock + 70-day sales history · confidence 94%</div>
+                      </div>
+                    </div>
+                    <div class="msg me">
+                      <span class="av">RH</span>
+                      <div class="bubble">Create a PO for milk — 24 units from Akij Dairy.</div>
+                    </div>
+                    <div class="msg ai">
+                      <span class="av"><i data-lucide="sparkles"></i></span>
+                      <div class="bubble" style="max-width:560px">
+                        Done — draft <b>PO-2601-004</b> for 24 × Fresh Milk 1L at ৳78 from Akij Dairy, delivery Thursday.
+                        <div class="ans-card" style="display:flex;align-items:center;gap:10px">
+                          <span class="st-ic" style="color:var(--emerald);border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.1)"><i data-lucide="clipboard-check"></i></span>
+                          <div class="grow"><b style="font-size:11px">PO-2601-004 · ৳1,872</b><div class="tiny dim">Draft · Akij Dairy · 24 units</div></div>
+                          <button class="bt sm">Review</button>
+                          <button class="bt sm pri">Send</button>
+                        </div>
+                        <div class="src"><i data-lucide="database"></i> Supplier lead time 3 days · reorder level 24</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="suggest">
+                    <span class="chip"><i data-lucide="trending-up"></i> Best seller this week?</span>
+                    <span class="chip"><i data-lucide="clock"></i> What expires first?</span>
+                    <span class="chip"><i data-lucide="wallet"></i> Where is my money tied?</span>
+                    <span class="chip"><i data-lucide="git-branch"></i> Compare branches</span>
+                  </div>
+
+                  <div class="composer">
+                    <span class="mic"><i data-lucide="mic"></i></span>
+                    <input class="inp" placeholder="Ask anything — “how much rice is left in Dhanmondi?”" />
+                    <span class="tiny dim" style="white-space:nowrap">EN / বাং</span>
+                    <span class="send"><i data-lucide="arrow-up"></i></span>
+                  </div>
+                </div>
+
+                <div class="chat-side">
+                  <div class="side-card">
+                    <h5>Live snapshot</h5>
+                    <div class="side-row"><span>Stock value</span><b>৳8,42,600</b></div>
+                    <div class="side-row"><span>Low stock</span><b style="color:var(--amber)">6 products</b></div>
+                    <div class="side-row"><span>Expiring 7d</span><b style="color:var(--rose)">3 batches</b></div>
+                    <div class="side-row"><span>Dead stock</span><b>৳34,200</b></div>
+                  </div>
+                  <div class="side-card">
+                    <h5>Suggested questions</h5>
+                    <div class="qprompt"><i data-lucide="arrow-up-right"></i> How much profit did I make last week?</div>
+                    <div class="qprompt"><i data-lucide="arrow-up-right"></i> Which supplier is cheapest for rice?</div>
+                    <div class="qprompt"><i data-lucide="arrow-up-right"></i> What should I discount today?</div>
+                    <div class="qprompt"><i data-lucide="arrow-up-right"></i> Show me slow-moving pharmacy items.</div>
+                  </div>
+                  <div class="side-card">
+                    <h5>Voice</h5>
+                    <div class="row" style="gap:8px">
+                      <span class="mic" style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(251,113,133,.14);color:var(--rose);border:1px solid rgba(251,113,133,.3)"><i data-lucide="mic"></i></span>
+                      <div class="grow"><div class="tiny"><b>Hold to speak</b></div><div class="tiny dim">English · বাংলা</div></div>
+                    </div>
+                    <div class="wave" style="margin-top:8px"><i style="height:6px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:7px"></i><i style="height:12px"></i></div>
+                  </div>
+                  <div class="side-card" style="margin-top:auto">
+                    <h5>Privacy</h5>
+                    <div class="tiny muted" style="line-height:1.5">Without an API key the assistant runs on-device. Your data never leaves the server.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <!-- 08 reports -->
+      <figure style="margin:0">
+        <figcaption class="frame-cap"><span class="dot"></span><b>Reports &amp; forecasting</b><span class="muted">· weekly AI briefing</span><em>1440 × 900</em></figcaption>
+        <div class="frame-body desktop">
+          <div class="scr">
+            <aside class="sc-side">
+              <div class="sc-brand"><img class="brand-mark" src="assets/logo-veltory-mark.png" alt="" /><b>Vel<span>tory</span></b></div>
+              <div class="sc-ws"><small>Workspace</small><b>Meghna Mart <i>· Gulshan</i></b></div>
+              <nav class="sc-nav">
+                <a><i data-lucide="layout-dashboard"></i> Dashboard</a>
+                <a><i data-lucide="package"></i> Products</a>
+                <a><i data-lucide="scan-line"></i> Point of sale</a>
+                <a><i data-lucide="truck"></i> Suppliers</a>
+                <a><i data-lucide="git-branch"></i> Branches</a>
+                <span class="lbl">Intelligence</span>
+                <a class="on"><i data-lucide="bar-chart-3"></i> Reports</a>
+                <a><i data-lucide="sparkles"></i> AI assistant</a>
+                <a><i data-lucide="history"></i> Activity</a>
+              </nav>
+              <div class="sc-promo"><i data-lucide="file-text"></i><b>Weekly report</b><p>Every Monday 08:00 by email and WhatsApp.</p><span class="lnk">Change schedule <i data-lucide="arrow-right"></i></span></div>
+              <div class="sc-user"><span class="av">RH</span><div><b>Rahim Hossain</b><small>Admin</small></div><span class="out"><i data-lucide="log-out"></i></span></div>
+            </aside>
+
+            <div class="sc-main">
+              <header class="sc-top">
+                <div class="sc-crumb"><span>Veltory</span><span class="sep">/</span><b>Reports</b></div>
+                <div class="sc-top-actions">
+                  <span class="badge ok"><i data-lucide="wifi"></i> Online</span>
+                  <button class="bt sm"><i data-lucide="calendar"></i> Last 30 days</button>
+                  <button class="bt sm"><i data-lucide="download"></i> CSV</button>
+                  <button class="bt sm pri"><i data-lucide="sparkles"></i> Generate report</button>
+                </div>
+              </header>
+
+              <div class="sc-body">
+                <div class="sc-ph">
+                  <div><span class="eyebrow2">Intelligence</span><h1>Reports &amp; forecast</h1><p>01 Nov – 29 Nov 2026 · both branches · 412 orders</p></div>
+                  <div class="sc-actions">
+                    <button class="bt"><i data-lucide="file-text"></i> Weekly briefing</button>
+                    <button class="bt"><i data-lucide="share-2"></i> Share</button>
+                  </div>
+                </div>
+
+                <div class="rep-kpis">
+                  <div class="st c"><div class="st-top"><span class="st-ic"><i data-lucide="trending-up"></i></span><span class="st-lbl">Revenue</span></div><div class="st-val" style="font-size:20px">৳3,14,280</div><div class="st-hint"><b>+12.8%</b> vs prev.</div></div>
+                  <div class="st e"><div class="st-top"><span class="st-ic"><i data-lucide="wallet"></i></span><span class="st-lbl">Gross profit</span></div><div class="st-val" style="font-size:20px">৳97,420</div><div class="st-hint"><b>31.4%</b> margin</div></div>
+                  <div class="st i"><div class="st-top"><span class="st-ic"><i data-lucide="receipt-text"></i></span><span class="st-lbl">Orders</span></div><div class="st-val" style="font-size:20px">412</div><div class="st-hint">৳763 avg. basket</div></div>
+                  <div class="st a"><div class="st-top"><span class="st-ic"><i data-lucide="archive"></i></span><span class="st-lbl">Dead capital</span></div><div class="st-val" style="font-size:20px">৳34,200</div><div class="st-hint">18 slow SKUs</div></div>
+                </div>
+
+                <div class="dash-grid" style="grid-template-columns:1.7fr 1fr;height:312px">
+                  <div class="pnl forecast">
+                    <div class="pnl-h">
+                      <div><h3>Demand forecast</h3><p>Daily units sold · 30-day history + 7-day projection</p></div>
+                      <div class="right"><span class="legend"><span><i style="background:#818cf8"></i>Actual</span><span><i style="background:#c084fc"></i>Forecast</span><span><i style="background:rgba(192,132,252,.25)"></i>95% band</span></span></div>
+                    </div>
+                    <div class="pnl-b chart-wrap">
+                      <svg viewBox="0 0 640 214" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="repArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#818cf8" stop-opacity=".4"/><stop offset="1" stop-color="#818cf8" stop-opacity="0"/></linearGradient>
+                          <linearGradient id="repLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#818cf8"/></linearGradient>
+                          <linearGradient id="bandGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c084fc" stop-opacity=".28"/><stop offset="1" stop-color="#c084fc" stop-opacity=".05"/></linearGradient>
+                        </defs>
+                        <g stroke="rgba(148,163,184,.16)" stroke-dasharray="3 5">
+                          <line x1="0" y1="30" x2="640" y2="30"/><line x1="0" y1="80" x2="640" y2="80"/>
+                          <line x1="0" y1="130" x2="640" y2="130"/><line x1="0" y1="180" x2="640" y2="180"/>
+                        </g>
+                        <g fill="#64748b" font-size="8" font-family="Inter">
+                          <text x="0" y="24">৳6k</text><text x="0" y="74">৳4k</text><text x="0" y="124">৳2k</text><text x="0" y="174">৳0</text>
+                        </g>
+                        <path d="M0 158 C34 154 52 142 82 144 C112 146 130 126 162 128 C194 130 212 108 244 112 C276 116 292 96 300 92 L300 92 C360 84 420 70 480 56 C540 42 600 30 640 22 L640 96 C600 102 540 108 480 114 C420 120 360 126 300 132 L300 132 Z" fill="url(#bandGrad)"/>
+                        <path d="M0 158 C34 154 52 142 82 144 C112 146 130 126 162 128 C194 130 212 108 244 112 C276 116 292 96 300 92 L300 180 L0 180 Z" fill="url(#repArea)"/>
+                        <path d="M0 158 C34 154 52 142 82 144 C112 146 130 126 162 128 C194 130 212 108 244 112 C276 116 292 96 300 92" fill="none" stroke="url(#repLine)" stroke-width="2.6" stroke-linecap="round"/>
+                        <path d="M300 92 C360 84 420 70 480 56 C540 42 600 30 640 22" fill="none" stroke="#c084fc" stroke-width="2.6" stroke-dasharray="5 5" stroke-linecap="round"/>
+                        <line x1="300" y1="16" x2="300" y2="180" stroke="rgba(192,132,252,.35)" stroke-dasharray="3 4"/>
+                        <circle cx="300" cy="92" r="4" fill="#c084fc" stroke="#05070f" stroke-width="2"/>
+                        <text x="307" y="28" fill="#c084fc" font-size="9" font-weight="700" font-family="Inter">today</text>
+                        <g fill="#93a0bd" font-size="9" font-family="Inter">
+                          <text x="0" y="204">01 Nov</text><text x="112" y="204">06 Nov</text><text x="228" y="204">12 Nov</text>
+                          <text x="344" y="204">18 Nov</text><text x="458" y="204">24 Nov</text><text x="590" y="204">01 Dec</text>
+                        </g>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <div class="pnl" style="display:flex;flex-direction:column">
+                    <div class="pnl-h"><div><h3>Suggested reorders</h3><p>Ranked by stockout risk</p></div><div class="right"><span class="badge info">5</span></div></div>
+                    <div class="pnl-b" style="flex:1;overflow:hidden">
+                      <div class="list">
+                        <div class="li"><span class="thumb"><i data-lucide="milk"></i></span><div class="grow"><div class="nm">Fresh Milk 1L</div><div class="mt">Order 24 · Akij Dairy</div></div><div class="rt"><b class="tiny">৳1,872</b><div class="tiny" style="color:var(--rose)">2 days</div></div></div>
+                        <div class="li"><span class="thumb"><i data-lucide="droplet"></i></span><div class="grow"><div class="nm">Olive Oil 500ml</div><div class="mt">Order 12 · Gulf Foods</div></div><div class="rt"><b class="tiny">৳6,240</b><div class="tiny" style="color:var(--rose)">out</div></div></div>
+                        <div class="li"><span class="thumb"><i data-lucide="cup-soda"></i></span><div class="grow"><div class="nm">Coca-Cola 500ml</div><div class="mt">Order 48 · Transcom</div></div><div class="rt"><b class="tiny">৳1,344</b><div class="tiny" style="color:var(--amber)">4 days</div></div></div>
+                        <div class="li"><span class="thumb"><i data-lucide="cookie"></i></span><div class="grow"><div class="nm">Chocolate Cookies</div><div class="mt">Order 30 · Nestlé BD</div></div><div class="rt"><b class="tiny">৳1,050</b><div class="tiny" style="color:var(--amber)">6 days</div></div></div>
+                      </div>
+                      <button class="bt pri" style="width:100%;margin-top:9px"><i data-lucide="shopping-cart"></i> Create all purchase orders · ৳10,506</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dash-grid b" style="grid-template-columns:1.15fr 1fr 1fr;flex:1;min-height:0">
+                  <div class="pnl">
+                    <div class="pnl-h"><div><h3>Profit margin by product</h3><p>Top 5 by revenue</p></div></div>
+                    <div class="pnl-b">
+                      <div class="bars">
+                        <div class="bar-row"><span class="nm">Basmati Rice 5kg</span><span class="bar-track"><i style="width:82%"></i></span><b>21.4%</b></div>
+                        <div class="bar-row"><span class="nm">Fresh Milk 1L</span><span class="bar-track"><i style="width:64%"></i></span><b>17.9%</b></div>
+                        <div class="bar-row"><span class="nm">Nescafé 100g</span><span class="bar-track"><i style="width:88%"></i></span><b>15.2%</b></div>
+                        <div class="bar-row"><span class="nm">Paracetamol</span><span class="bar-track"><i style="width:100%"></i></span><b>28.0%</b></div>
+                        <div class="bar-row neg"><span class="nm">Hilsa Fish (kg)</span><span class="bar-track"><i style="width:22%"></i></span><b>−4.1%</b></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="pnl">
+                    <div class="pnl-h"><div><h3>Expiry discounts</h3><p>AI-suggested markdowns</p></div></div>
+                    <div class="pnl-b">
+                      <div class="list">
+                        <div class="li"><span class="thumb" style="color:var(--rose);border-color:rgba(251,113,133,.3);background:rgba(251,113,133,.1)"><i data-lucide="clock"></i></span><div class="grow"><div class="nm">Greek Yogurt</div><div class="mt">2 days · 18 units</div></div><span class="badge dng">−25%</span></div>
+                        <div class="li"><span class="thumb" style="color:var(--amber);border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.1)"><i data-lucide="clock"></i></span><div class="grow"><div class="nm">Butter 200g</div><div class="mt">10 days · 12 units</div></div><span class="badge warn">−10%</span></div>
+                        <div class="li"><span class="thumb" style="color:var(--amber);border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.1)"><i data-lucide="clock"></i></span><div class="grow"><div class="nm">Orange Juice</div><div class="mt">16 days · 9 units</div></div><span class="badge warn">−10%</span></div>
+                      </div>
+                      <button class="bt sm" style="width:100%;margin-top:8px">Apply all discounts</button>
+                    </div>
+                  </div>
+                  <div class="pnl">
+                    <div class="pnl-h"><div><h3>Dead stock</h3><p>No sale in 60 days</p></div><div class="right"><span class="badge warn">৳34.2K</span></div></div>
+                    <div class="pnl-b">
+                      <div class="list">
+                        <div class="li"><span class="thumb"><i data-lucide="package"></i></span><div class="grow"><div class="nm">Canned Tuna</div><div class="mt">62 units · 92 days</div></div><b class="tiny">৳9,300</b></div>
+                        <div class="li"><span class="thumb"><i data-lucide="package"></i></span><div class="grow"><div class="nm">Instant Noodles</div><div class="mt">140 units · 74 days</div></div><b class="tiny">৳7,000</b></div>
+                        <div class="li"><span class="thumb"><i data-lucide="package"></i></span><div class="grow"><div class="nm">Baby Lotion</div><div class="mt">26 units · 68 days</div></div><b class="tiny">৳6,240</b></div>
+                      </div>
+                      <span class="link" style="margin-top:8px;display:inline-flex">See all 18 SKUs <i data-lucide="arrow-up-right"></i></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <!-- 09 suppliers -->
+      <figure style="margin:0">
+        <figcaption class="frame-cap"><span class="dot"></span><b>Suppliers &amp; reorder</b><span class="muted">· purchasing</span><em>1440 × 900</em></figcaption>
+        <div class="frame-body desktop">
+          <div class="scr">
+            <aside class="sc-side">
+              <div class="sc-brand"><img class="brand-mark" src="assets/logo-veltory-mark.png" alt="" /><b>Vel<span>tory</span></b></div>
+              <div class="sc-ws"><small>Workspace</small><b>Meghna Mart <i>· Gulshan</i></b></div>
+              <nav class="sc-nav">
+                <a><i data-lucide="layout-dashboard"></i> Dashboard</a>
+                <a><i data-lucide="package"></i> Products</a>
+                <a><i data-lucide="scan-line"></i> Point of sale</a>
+                <a class="on"><i data-lucide="truck"></i> Suppliers</a>
+                <a><i data-lucide="git-branch"></i> Branches</a>
+                <span class="lbl">Intelligence</span>
+                <a><i data-lucide="bar-chart-3"></i> Reports</a>
+                <a><i data-lucide="sparkles"></i> AI assistant</a>
+                <a><i data-lucide="history"></i> Activity</a>
+              </nav>
+              <div class="sc-promo"><i data-lucide="message-circle"></i><b>WhatsApp ready</b><p>Send purchase orders and payment reminders in one tap.</p><span class="lnk">Connect number <i data-lucide="arrow-right"></i></span></div>
+              <div class="sc-user"><span class="av">RH</span><div><b>Rahim Hossain</b><small>Admin</small></div><span class="out"><i data-lucide="log-out"></i></span></div>
+            </aside>
+
+            <div class="sc-main">
+              <header class="sc-top">
+                <div class="sc-crumb"><span>Veltory</span><span class="sep">/</span><b>Suppliers</b></div>
+                <div class="sc-top-actions">
+                  <span class="badge ok"><i data-lucide="wifi"></i> Online</span>
+                  <button class="bt sm"><i data-lucide="plus"></i> Supplier</button>
+                  <button class="bt sm pri"><i data-lucide="file-plus"></i> New PO</button>
+                </div>
+              </header>
+
+              <div class="sc-body">
+                <div class="sc-ph">
+                  <div><span class="eyebrow2">Purchasing</span><h1>Suppliers</h1><p>8 suppliers · 3 purchase orders open · lead time 2–5 days</p></div>
+                  <div class="sc-actions">
+                    <button class="bt"><i data-lucide="download"></i> Export</button>
+                    <button class="bt"><i data-lucide="sparkles"></i> Auto-plan</button>
+                  </div>
+                </div>
+
+                <div class="reorder-banner">
+                  <span class="ic"><i data-lucide="sparkles"></i></span>
+                  <div class="grow"><b>AI reorder plan is ready</b><p>5 products below reorder level · 3 suppliers · delivery before Friday if sent today.</p></div>
+                  <div class="right"><div style="text-align:right"><div class="tiny dim">Estimated cost</div><div class="amt">৳10,506</div></div><button class="bt pri">Review &amp; send</button></div>
+                </div>
+
+                <div class="sup-grid">
+                  <div class="sup-card">
+                    <div class="top"><span class="logo">AD</span><div class="grow"><b>Akij Dairy</b><small>Dairy · Dhaka · 3 day lead</small></div><span class="badge ok">Active</span></div>
+                    <div class="stats"><div><b>৳42.8K</b><span>this month</span></div><div><b>6</b><span>SKUs</span></div><div><b>4.8</b><span>rating</span></div></div>
+                    <div class="acts"><button class="bt sm"><i data-lucide="phone"></i> Call</button><button class="bt sm"><i data-lucide="message-circle"></i> WhatsApp</button><button class="bt sm pri" style="margin-left:auto">Order</button></div>
+                  </div>
+                  <div class="sup-card">
+                    <div class="top"><span class="logo" style="background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.3);color:var(--emerald)">GF</span><div class="grow"><b>Gulf Foods</b><small>Grocery · Chattogram · 4 day lead</small></div><span class="badge ok">Active</span></div>
+                    <div class="stats"><div><b>৳68.1K</b><span>this month</span></div><div><b>14</b><span>SKUs</span></div><div><b>4.6</b><span>rating</span></div></div>
+                    <div class="acts"><button class="bt sm"><i data-lucide="phone"></i> Call</button><button class="bt sm"><i data-lucide="message-circle"></i> WhatsApp</button><button class="bt sm pri" style="margin-left:auto">Order</button></div>
+                  </div>
+                  <div class="sup-card">
+                    <div class="top"><span class="logo" style="background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.3);color:var(--amber)">TB</span><div class="grow"><b>Transcom Beverages</b><small>Beverages · Dhaka · 2 day lead</small></div><span class="badge warn">2 late</span></div>
+                    <div class="stats"><div><b>৳51.4K</b><span>this month</span></div><div><b>9</b><span>SKUs</span></div><div><b>4.2</b><span>rating</span></div></div>
+                    <div class="acts"><button class="bt sm"><i data-lucide="phone"></i> Call</button><button class="bt sm"><i data-lucide="message-circle"></i> WhatsApp</button><button class="bt sm pri" style="margin-left:auto">Order</button></div>
+                  </div>
+                </div>
+
+                <div class="pnl" style="flex:1;display:flex;flex-direction:column;min-height:0">
+                  <div class="pnl-h"><div><h3>Purchase orders</h3><p>Draft, sent, partially received</p></div><div class="right"><span class="badge neu">3 open</span><span class="link">View all <i data-lucide="arrow-up-right"></i></span></div></div>
+                  <table class="tbl" style="margin-top:6px">
+                    <thead><tr><th>PO</th><th>Supplier</th><th>Items</th><th>Total</th><th>Expected</th><th>Status</th><th></th></tr></thead>
+                    <tbody>
+                      <tr><td class="mono">PO-2601-004</td><td><b>Akij Dairy</b></td><td class="muted">24 × Fresh Milk 1L</td><td class="mono">৳1,872</td><td class="tiny muted">Thu, 03 Dec</td><td><span class="badge info">Draft</span></td><td><button class="bt sm">Send</button></td></tr>
+                      <tr><td class="mono">PO-2601-003</td><td><b>Gulf Foods</b></td><td class="muted">12 × Olive Oil, 20 × Rice</td><td class="mono">৳21,840</td><td class="tiny muted">Wed, 02 Dec</td><td><span class="badge warn">In transit</span></td><td><button class="bt sm">Track</button></td></tr>
+                      <tr><td class="mono">PO-2601-002</td><td><b>Transcom</b></td><td class="muted">48 × Coca-Cola 500ml</td><td class="mono">৳1,344</td><td class="tiny muted">Tue, 01 Dec</td><td><span class="badge ok">Received</span></td><td><button class="bt sm">View</button></td></tr>
+                      <tr><td class="mono">PO-2601-001</td><td><b>Nestlé BD</b></td><td class="muted">30 × Cookies, 12 × Coffee</td><td class="mono">৳6,090</td><td class="tiny muted">Mon, 30 Nov</td><td><span class="badge ok">Received</span></td><td><button class="bt sm">View</button></td></tr>
+                      <tr><td class="mono">PO-2512-018</td><td><b>Gulf Foods</b></td><td class="muted">40 × Basmati Rice 5kg</td><td class="mono">৳25,600</td><td class="tiny muted">Sun, 29 Nov</td><td><span class="badge ok">Received</span></td><td><button class="bt sm">View</button></td></tr>
+                    </tbody>
+                  </table>
+                  <div class="between" style="padding:8px 13px;border-top:1px solid var(--line);margin-top:auto">
+                    <span class="tiny dim">Receiving a PO updates stock and expiry batches automatically.</span>
+                    <button class="bt sm"><i data-lucide="download"></i> Statement</button>
+                  </div>
+                </div>
+
+                <div class="dash-grid b" style="grid-template-columns:1fr 1fr 1fr;height:92px">
+                  <div class="pnl" style="padding:10px 12px"><div class="row"><span class="st-ic" style="color:var(--emerald);border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.1)"><i data-lucide="mail"></i></span><div><div class="tiny muted">Email delivery</div><b class="tiny">Connected · SMTP</b></div></div></div>
+                  <div class="pnl" style="padding:10px 12px"><div class="row"><span class="st-ic" style="color:var(--emerald);border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.1)"><i data-lucide="message-circle"></i></span><div><div class="tiny muted">WhatsApp</div><b class="tiny">+880 17•• ••• 442</b></div></div></div>
+                  <div class="pnl" style="padding:10px 12px"><div class="row"><span class="st-ic" style="color:var(--amber);border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.1)"><i data-lucide="timer"></i></span><div><div class="tiny muted">Avg. lead time</div><b class="tiny">3.2 days · −0.4 vs last month</b></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <!-- 10 branches -->
+      <figure style="margin:0">
+        <figcaption class="frame-cap"><span class="dot"></span><b>Branches &amp; transfers</b><span class="muted">· multi-location</span><em>1440 × 900</em></figcaption>
+        <div class="frame-body desktop">
+          <div class="scr">
+            <aside class="sc-side">
+              <div class="sc-brand"><img class="brand-mark" src="assets/logo-veltory-mark.png" alt="" /><b>Vel<span>tory</span></b></div>
+              <div class="sc-ws"><small>Workspace</small><b>Meghna Mart <i>· 3 branches</i></b></div>
+              <nav class="sc-nav">
+                <a><i data-lucide="layout-dashboard"></i> Dashboard</a>
+                <a><i data-lucide="package"></i> Products</a>
+                <a><i data-lucide="scan-line"></i> Point of sale</a>
+                <a><i data-lucide="truck"></i> Suppliers</a>
+                <a class="on"><i data-lucide="git-branch"></i> Branches</a>
+                <span class="lbl">Intelligence</span>
+                <a><i data-lucide="bar-chart-3"></i> Reports</a>
+                <a><i data-lucide="sparkles"></i> AI assistant</a>
+                <a><i data-lucide="history"></i> Activity</a>
+              </nav>
+              <div class="sc-promo"><i data-lucide="arrow-left-right"></i><b>Smart transfer</b><p>AI suggests moving slow stock to the branch that sells it faster.</p><span class="lnk">See suggestions <i data-lucide="arrow-right"></i></span></div>
+              <div class="sc-user"><span class="av">RH</span><div><b>Rahim Hossain</b><small>Admin</small></div><span class="out"><i data-lucide="log-out"></i></span></div>
+            </aside>
+
+            <div class="sc-main">
+              <header class="sc-top">
+                <div class="sc-crumb"><span>Veltory</span><span class="sep">/</span><b>Branches</b></div>
+                <div class="sc-top-actions">
+                  <span class="badge ok"><i data-lucide="wifi"></i> Online</span>
+                  <button class="bt sm"><i data-lucide="plus"></i> Add branch</button>
+                  <button class="bt sm pri"><i data-lucide="arrow-left-right"></i> New transfer</button>
+                </div>
+              </header>
+
+              <div class="sc-body">
+                <div class="sc-ph">
+                  <div><span class="eyebrow2">Network</span><h1>Branches &amp; transfers</h1><p>3 locations · ৳8.42L total stock · 2 transfers in transit</p></div>
+                  <div class="sc-actions">
+                    <button class="bt"><i data-lucide="map-pin"></i> Map view</button>
+                    <button class="bt"><i data-lucide="users"></i> Staff</button>
+                  </div>
+                </div>
+
+                <div class="br-grid">
+                  <div class="br-card on">
+                    <div class="between"><b>Gulshan</b><span class="badge ok">Open</span></div>
+                    <div class="addr">Road 12, Gulshan 1, Dhaka</div>
+                    <div class="val">৳4,82,600</div>
+                    <div class="sub"><span><i data-lucide="package" style="width:10px;height:10px"></i> 96 SKUs</span><span><i data-lucide="users" style="width:10px;height:10px"></i> 4 staff</span><span style="color:var(--amber)">6 low</span></div>
+                  </div>
+                  <div class="br-card">
+                    <div class="between"><b>Dhanmondi</b><span class="badge ok">Open</span></div>
+                    <div class="addr">Satmasjid Road, Dhaka</div>
+                    <div class="val">৳2,71,400</div>
+                    <div class="sub"><span><i data-lucide="package" style="width:10px;height:10px"></i> 74 SKUs</span><span><i data-lucide="users" style="width:10px;height:10px"></i> 3 staff</span><span style="color:var(--amber)">2 low</span></div>
+                  </div>
+                  <div class="br-card">
+                    <div class="between"><b>Uttara</b><span class="badge neu">Opening soon</span></div>
+                    <div class="addr">Sector 7, Uttara, Dhaka</div>
+                    <div class="val">৳88,200</div>
+                    <div class="sub"><span><i data-lucide="package" style="width:10px;height:10px"></i> 31 SKUs</span><span><i data-lucide="users" style="width:10px;height:10px"></i> 1 staff</span><span class="dim">setup</span></div>
+                  </div>
+                </div>
+
+                <div class="row" style="gap:6px">
+                  <span class="chip on">Transfers <b style="font-weight:800">6</b></span>
+                  <span class="chip">Requests</span><span class="chip">Completed</span>
+                  <span class="tiny dim" style="margin-left:auto">Expiry batches travel with the stock — dates are never reset.</span>
+                </div>
+
+                <div class="kanban">
+                  <div class="kb-col">
+                    <div class="kb-h"><span class="dot" style="background:#fbbf24"></span> Requested <span class="cnt">2</span></div>
+                    <div class="kb-card"><div class="between"><b>Basmati Rice 5kg</b><span class="badge warn">40</span></div><div class="meta">Dhanmondi → Gulshan</div><div class="foot"><span class="tiny dim">Requested by Sadia</span><button class="bt sm" style="margin-left:auto">Approve</button></div></div>
+                    <div class="kb-card"><div class="between"><b>Paracetamol 500mg</b><span class="badge warn">120</span></div><div class="meta">Gulshan → Uttara</div><div class="foot"><span class="tiny dim">Opening stock</span><button class="bt sm" style="margin-left:auto">Approve</button></div></div>
+                  </div>
+                  <div class="kb-col">
+                    <div class="kb-h"><span class="dot" style="background:#818cf8"></span> In transit <span class="cnt">2</span></div>
+                    <div class="kb-card"><div class="between"><b>Fresh Milk 1L</b><span class="badge info">24</span></div><div class="meta">Gulshan → Dhanmondi</div><div class="foot"><span class="tiny dim">Driver: Karim · 2.4 km</span><span class="badge neu">ETA 25m</span></div></div>
+                    <div class="kb-card"><div class="between"><b>Coca-Cola 500ml</b><span class="badge info">36</span></div><div class="meta">Gulshan → Uttara</div><div class="foot"><span class="tiny dim">Driver: Jamal</span><span class="badge neu">ETA 1h</span></div></div>
+                  </div>
+                  <div class="kb-col">
+                    <div class="kb-h"><span class="dot" style="background:#34d399"></span> Received <span class="cnt">4</span></div>
+                    <div class="kb-card"><div class="between"><b>Greek Yogurt 400g</b><span class="badge ok">18</span></div><div class="meta">Gulshan → Dhanmondi</div><div class="foot"><span class="tiny dim">Today 09:12</span><i data-lucide="check" style="color:var(--emerald);margin-left:auto"></i></div></div>
+                    <div class="kb-card"><div class="between"><b>Nescafé 100g</b><span class="badge ok">12</span></div><div class="meta">Dhanmondi → Gulshan</div><div class="foot"><span class="tiny dim">Yesterday 17:40</span><i data-lucide="check" style="color:var(--emerald);margin-left:auto"></i></div></div>
+                    <div class="kb-card"><div class="between"><b>Hand Sanitizer</b><span class="badge ok">20</span></div><div class="meta">Gulshan → Uttara</div><div class="foot"><span class="tiny dim">Yesterday 11:05</span><i data-lucide="check" style="color:var(--emerald);margin-left:auto"></i></div></div>
+                  </div>
+                </div>
+
+                <div class="pnl" style="padding:10px 13px">
+                  <div class="row" style="gap:16px">
+                    <span class="tiny muted"><b style="color:var(--ink)">6</b> transfers this month</span>
+                    <span class="tiny muted"><b style="color:var(--ink)">৳42,800</b> stock moved</span>
+                    <span class="tiny muted"><b style="color:var(--ink)">0</b> discrepancies</span>
+                    <span class="tiny dim" style="margin-left:auto">Last transfer 12 minutes ago · logged in Activity</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <!-- 11 settings -->
+      <figure style="margin:0">
+        <figcaption class="frame-cap"><span class="dot"></span><b>Settings &amp; roles</b><span class="muted">· admin only</span><em>1440 × 900</em></figcaption>
+        <div class="frame-body desktop">
+          <div class="scr">
+            <aside class="sc-side">
+              <div class="sc-brand"><img class="brand-mark" src="assets/logo-veltory-mark.png" alt="" /><b>Vel<span>tory</span></b></div>
+              <div class="sc-ws"><small>Workspace</small><b>Meghna Mart <i>· Gulshan</i></b></div>
+              <nav class="sc-nav">
+                <a><i data-lucide="layout-dashboard"></i> Dashboard</a>
+                <a><i data-lucide="package"></i> Products</a>
+                <a><i data-lucide="scan-line"></i> Point of sale</a>
+                <a><i data-lucide="truck"></i> Suppliers</a>
+                <a><i data-lucide="git-branch"></i> Branches</a>
+                <span class="lbl">Intelligence</span>
+                <a><i data-lucide="bar-chart-3"></i> Reports</a>
+                <a><i data-lucide="sparkles"></i> AI assistant</a>
+                <a><i data-lucide="history"></i> Activity</a>
+              </nav>
+              <div class="sc-promo"><i data-lucide="shield-check"></i><b>Admin workspace</b><p>Only admins can change team roles and integrations.</p></div>
+              <div class="sc-user"><span class="av">RH</span><div><b>Rahim Hossain</b><small>Admin</small></div><span class="out"><i data-lucide="log-out"></i></span></div>
+            </aside>
+
+            <div class="sc-main">
+              <header class="sc-top">
+                <div class="sc-crumb"><span>Veltory</span><span class="sep">/</span><b>Settings</b></div>
+                <div class="sc-top-actions">
+                  <span class="badge info"><i data-lucide="shield-check"></i> Admin only</span>
+                  <button class="bt sm"><i data-lucide="languages"></i> EN / বাংলা</button>
+                  <button class="bt sm pri"><i data-lucide="save"></i> Save changes</button>
+                </div>
+              </header>
+
+              <div class="sc-body">
+                <div class="sc-ph"><div><span class="eyebrow2">Workspace</span><h1>Settings</h1><p>Company, team, permissions and connections</p></div></div>
+
+                <div class="set">
+                  <div class="set-nav">
+                    <a><i data-lucide="building-2"></i> Company</a>
+                    <a class="on"><i data-lucide="users"></i> Team &amp; roles</a>
+                    <a><i data-lucide="bell"></i> Notifications</a>
+                    <a><i data-lucide="plug"></i> Integrations</a>
+                    <a><i data-lucide="credit-card"></i> Billing</a>
+                    <a><i data-lucide="database"></i> Data &amp; export</a>
+                    <a><i data-lucide="shield"></i> Security</a>
+                  </div>
+
+                  <div class="set-body">
+                    <div class="pnl">
+                      <div class="pnl-h"><div><h3>Team members</h3><p>4 people · 1 admin, 3 staff</p></div><div class="right"><button class="bt sm pri"><i data-lucide="user-plus"></i> Invite</button></div></div>
+                      <div class="pnl-b">
+                        <table class="tbl compact">
+                          <thead><tr><th>Member</th><th>Role</th><th>Branch</th><th>POS PIN</th><th>Status</th><th></th></tr></thead>
+                          <tbody>
+                            <tr><td><div class="cell"><span class="av" style="width:24px;height:24px;border-radius:50%;background:linear-gradient(140deg,#6366f1,#a855f7);display:grid;place-items:center;font-size:8px;font-weight:800;color:#fff">RH</span><div><b>Rahim Hossain</b><span class="sub">rahim@meghnamart.com</span></div></div></td><td><span class="badge info">Admin</span></td><td class="tiny muted">All branches</td><td class="mono tiny">••••</td><td><span class="badge ok">Active</span></td><td><i data-lucide="more-horizontal" style="color:var(--dim)"></i></td></tr>
+                            <tr><td><div class="cell"><span class="av" style="width:24px;height:24px;border-radius:50%;background:linear-gradient(140deg,#38bdf8,#6366f1);display:grid;place-items:center;font-size:8px;font-weight:800;color:#fff">SK</span><div><b>Sadia Khatun</b><span class="sub">sadia@meghnamart.com</span></div></div></td><td><span class="badge neu">Staff</span></td><td class="tiny muted">Gulshan</td><td class="mono tiny">2481</td><td><span class="badge ok">Active</span></td><td><i data-lucide="more-horizontal" style="color:var(--dim)"></i></td></tr>
+                            <tr><td><div class="cell"><span class="av" style="width:24px;height:24px;border-radius:50%;background:linear-gradient(140deg,#34d399,#0ea5e9);display:grid;place-items:center;font-size:8px;font-weight:800;color:#fff">MK</span><div><b>Mizan Khan</b><span class="sub">mizan@meghnamart.com</span></div></div></td><td><span class="badge neu">Staff</span></td><td class="tiny muted">Dhanmondi</td><td class="mono tiny">7712</td><td><span class="badge ok">Active</span></td><td><i data-lucide="more-horizontal" style="color:var(--dim)"></i></td></tr>
+                            <tr><td><div class="cell"><span class="av" style="width:24px;height:24px;border-radius:50%;background:linear-gradient(140deg,#fbbf24,#f97316);display:grid;place-items:center;font-size:8px;font-weight:800;color:#fff">NA</span><div><b>Nusrat Ara</b><span class="sub">nusrat@meghnamart.com</span></div></div></td><td><span class="badge neu">Staff</span></td><td class="tiny muted">Uttara</td><td class="mono tiny">——</td><td><span class="badge warn">Invited</span></td><td><i data-lucide="more-horizontal" style="color:var(--dim)"></i></td></tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    <div class="pnl">
+                      <div class="pnl-h"><div><h3>Role permissions</h3><p>What staff can do without an admin</p></div><div class="right"><span class="badge neu"><i data-lucide="check"></i> allowed</span><span class="badge neu"><i data-lucide="eye"></i> view only</span></div></div>
+                      <div class="pnl-b">
+                        <table class="matrix">
+                          <thead><tr><th>Capability</th><th style="text-align:center">Admin</th><th style="text-align:center">Staff</th></tr></thead>
+                          <tbody>
+                            <tr><td>Dashboard, reports &amp; AI assistant</td><td style="text-align:center" class="yes"><i data-lucide="check" style="width:12px;height:12px"></i></td><td style="text-align:center" class="yes"><i data-lucide="check" style="width:12px;height:12px"></i></td></tr>
+                            <tr><td>Sell in POS · add &amp; edit products</td><td style="text-align:center" class="yes"><i data-lucide="check" style="width:12px;height:12px"></i></td><td style="text-align:center" class="yes"><i data-lucide="check" style="width:12px;height:12px"></i></td></tr>
+                            <tr><td>Suppliers &amp; purchase orders</td><td style="text-align:center" class="yes"><i data-lucide="check" style="width:12px;height:12px"></i></td><td style="text-align:center" class="eye"><i data-lucide="eye" style="width:12px;height:12px"></i></td></tr>
+                            <tr><td>Company settings · team · integrations</td><td style="text-align:center" class="yes"><i data-lucide="check" style="width:12px;height:12px"></i></td><td style="text-align:center" class="no"><i data-lucide="minus" style="width:12px;height:12px"></i></td></tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    <div class="dash-grid b" style="grid-template-columns:1.2fr 1fr;flex:1;min-height:0">
+                      <div class="pnl">
+                        <div class="pnl-h"><div><h3>Integrations</h3><p>Storefronts, messaging and payments</p></div></div>
+                        <div class="pnl-b">
+                          <div class="intg">
+                            <div class="intg-card"><span class="lg" style="color:#95bf47">S</span><div class="grow"><b>Shopify</b><small>Stock sync · live</small></div><span class="toggle on"></span></div>
+                            <div class="intg-card"><span class="lg" style="color:#7f54b3">W</span><div class="grow"><b>WooCommerce</b><small>Orders · live</small></div><span class="toggle on"></span></div>
+                            <div class="intg-card"><span class="lg" style="color:#25d366">WA</span><div class="grow"><b>WhatsApp</b><small>Reports &amp; POs</small></div><span class="toggle on"></span></div>
+                            <div class="intg-card"><span class="lg" style="color:var(--indigo)">@</span><div class="grow"><b>Email / SMTP</b><small>Weekly briefing</small></div><span class="toggle on"></span></div>
+                            <div class="intg-card"><span class="lg" style="color:#e2136e">bK</span><div class="grow"><b>bKash</b><small>Payments</small></div><span class="toggle"></span></div>
+                            <div class="intg-card"><span class="lg" style="color:#1877f2;font-weight:800">f</span><div class="grow"><b>Facebook login</b><small>SSO</small></div><span class="toggle"></span></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="pnl">
+                        <div class="pnl-h"><div><h3>Notifications</h3><p>Who gets what, and when</p></div></div>
+                        <div class="pnl-b">
+                          <div class="side-row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>Weekly AI report</span><span class="row" style="gap:6px"><span class="badge neu">Mon 08:00</span><span class="toggle on"></span></span></div>
+                          <div class="side-row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>Low stock alert</span><span class="row" style="gap:6px"><span class="badge neu">Instant</span><span class="toggle on"></span></span></div>
+                          <div class="side-row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>Expiry warning</span><span class="row" style="gap:6px"><span class="badge neu">7 days</span><span class="toggle on"></span></span></div>
+                          <div class="side-row" style="padding:6px 0"><span>Offline sale synced</span><span class="row" style="gap:6px"><span class="badge neu">Silent</span><span class="toggle"></span></span></div>
+                          <div class="tiny dim" style="margin-top:8px">Email and WhatsApp share one notification outbox in Settings.</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <!-- mobile row -->
+      <div class="mobile-row">
+
+        <!-- M1 dashboard -->
+        <figure style="margin:0">
+          <figcaption class="frame-cap"><span class="dot"></span><b>Mobile dashboard</b><em>390 × 844</em></figcaption>
+          <div class="frame-body mobile">
+            <div class="mob">
+              <div class="mob-notch"></div>
+              <div class="mob-status"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+              <div class="mob-head">
+                <span class="av">RH</span>
+                <div class="grow"><b>Good morning, Rahim</b><small>Meghna Mart · Gulshan</small></div>
+                <span class="ic"><i data-lucide="bell"></i></span>
+              </div>
+              <div class="mob-body">
+                <div class="mob-kpi">
+                  <div class="st i"><div class="st-top"><span class="st-ic"><i data-lucide="boxes"></i></span><span class="st-lbl">Stock</span></div><div class="st-val">৳8.4L</div><div class="st-hint"><b>+4.2%</b></div></div>
+                  <div class="st c"><div class="st-top"><span class="st-ic"><i data-lucide="trending-up"></i></span><span class="st-lbl">Revenue</span></div><div class="st-val">৳3.1L</div><div class="st-hint"><b>+12.8%</b></div></div>
+                  <div class="st e"><div class="st-top"><span class="st-ic"><i data-lucide="wallet"></i></span><span class="st-lbl">Profit</span></div><div class="st-val">৳97K</div><div class="st-hint"><b>31.4%</b></div></div>
+                  <div class="st a"><div class="st-top"><span class="st-ic"><i data-lucide="triangle-alert"></i></span><span class="st-lbl">Low stock</span></div><div class="st-val">06</div><div class="st-hint">5 expiring</div></div>
+                </div>
+
+                <div class="mob-card">
+                  <div class="between"><h4>Sales this week</h4><span class="badge info">+12.8%</span></div>
+                  <svg viewBox="0 0 300 74" style="width:100%;height:74px;display:block;overflow:visible" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="mobA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#818cf8" stop-opacity=".45"/><stop offset="1" stop-color="#818cf8" stop-opacity="0"/></linearGradient>
+                      <linearGradient id="mobL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+                    </defs>
+                    <path d="M0 58 C26 54 40 44 64 46 C88 48 102 32 128 36 C154 40 168 24 194 28 C220 32 234 16 262 20 C280 22 290 14 300 12 L300 74 L0 74 Z" fill="url(#mobA)"/>
+                    <path d="M0 58 C26 54 40 44 64 46 C88 48 102 32 128 36 C154 40 168 24 194 28 C220 32 234 16 262 20 C280 22 290 14 300 12" fill="none" stroke="url(#mobL)" stroke-width="2.4" stroke-linecap="round"/>
+                    <g fill="#93a0bd" font-size="7.5" font-family="Inter"><text x="0" y="72">Mon</text><text x="62" y="72">Tue</text><text x="126" y="72">Wed</text><text x="190" y="72">Thu</text><text x="252" y="72">Fri</text></g>
+                  </svg>
+                </div>
+
+                <div class="mob-card">
+                  <div class="between"><h4>Needs restocking</h4><span class="link">All 6 <i data-lucide="arrow-right"></i></span></div>
+                  <div class="li" style="padding:5px 0"><span class="thumb" style="width:26px;height:26px;flex:0 0 26px"><i data-lucide="milk"></i></span><div class="grow"><div class="nm">Fresh Milk 1L</div><div class="mt">2 days of stock</div></div><span class="badge dng">6</span></div>
+                  <div class="li" style="padding:5px 0"><span class="thumb" style="width:26px;height:26px;flex:0 0 26px"><i data-lucide="droplet"></i></span><div class="grow"><div class="nm">Olive Oil 500ml</div><div class="mt">Out of stock</div></div><span class="badge dng">0</span></div>
+                </div>
+
+                <div class="mob-card" style="background:linear-gradient(120deg,rgba(129,140,248,.16),rgba(192,132,252,.08));border-color:rgba(129,140,248,.28)">
+                  <div class="row" style="gap:7px"><span class="st-ic" style="width:22px;height:22px;color:var(--cyan);border-color:rgba(125,211,252,.3);background:rgba(125,211,252,.1)"><i data-lucide="sparkles"></i></span><b style="font-size:10px">Weekly brief is ready</b></div>
+                  <p class="tiny muted" style="margin:5px 0 0;line-height:1.45">3 products need restocking before Friday. Estimated cost ৳10,506.</p>
+                  <button class="bt sm pri" style="margin-top:7px;width:100%">Read report</button>
+                </div>
+
+                <div class="mob-card">
+                  <div class="between"><h4>Today</h4><span class="tiny dim">12 sales · ৳9,420</span></div>
+                  <div class="between" style="padding:4px 0;border-bottom:1px solid var(--line)"><span class="tiny">09:41 · 3 items</span><b class="tiny">৳1,168</b></div>
+                  <div class="between" style="padding:4px 0"><span class="tiny">09:12 · 1 item</span><b class="tiny">৳95</b></div>
+                </div>
+              </div>
+              <nav class="mob-nav">
+                <a class="on"><i data-lucide="layout-dashboard"></i> Home</a>
+                <a><i data-lucide="package"></i> Products</a>
+                <a class="fab-link"><i data-lucide="scan-line"></i> Sell</a>
+                <a><i data-lucide="bar-chart-3"></i> Reports</a>
+                <a><i data-lucide="menu"></i> More</a>
+              </nav>
+            </div>
+          </div>
+        </figure>
+
+        <!-- M2 scanner -->
+        <figure style="margin:0">
+          <figcaption class="frame-cap"><span class="dot"></span><b>Mobile barcode scan</b><em>390 × 844</em></figcaption>
+          <div class="frame-body mobile">
+            <div class="mob">
+              <div class="mob-notch"></div>
+              <div class="mob-status"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+              <div class="mob-head">
+                <span class="ic" style="margin:0"><i data-lucide="arrow-left"></i></span>
+                <div class="grow"><b>Scan to sell</b><small>Register 1 · Gulshan</small></div>
+                <span class="badge ok"><i data-lucide="wifi"></i> Online</span>
+              </div>
+              <div class="mob-body" style="gap:10px">
+                <div class="scan" style="height:392px;margin:0">
+                  <div class="cam"></div>
+                  <div class="frame">
+                    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+                    <div class="laser"></div>
+                  </div>
+                  <div class="torch"><i data-lucide="flashlight"></i></div>
+                  <div class="hint">Align the barcode inside the frame</div>
+                </div>
+
+                <div class="mob-sheet" style="margin:0;border-radius:14px;border:1px solid var(--line)">
+                  <div class="between"><span class="badge ok"><i data-lucide="check"></i> Found</span><span class="tiny dim">8941100501236</span></div>
+                  <div class="row" style="margin-top:8px;gap:9px">
+                    <span class="thumb" style="width:38px;height:38px;flex:0 0 38px;border-radius:10px"><i data-lucide="milk" style="width:18px;height:18px"></i></span>
+                    <div class="grow"><b style="font-size:11px">Fresh Milk 1L</b><div class="tiny muted">BEV-001 · ৳95.00 · 6 in stock</div></div>
+                    <div class="qty" style="display:flex;align-items:center;border:1px solid var(--line);border-radius:7px;overflow:hidden"><span style="width:22px;height:24px;display:grid;place-items:center;font-size:11px;color:var(--muted)">−</span><b style="width:22px;text-align:center;font-size:11px">1</b><span style="width:22px;height:24px;display:grid;place-items:center;font-size:11px;color:var(--muted)">+</span></div>
+                  </div>
+                  <div class="between" style="margin-top:9px">
+                    <div><div class="tiny dim">Line total</div><b style="font-family:var(--display);font-size:18px">৳95.00</b></div>
+                    <button class="bt pri" style="height:34px"><i data-lucide="plus"></i> Add to cart</button>
+                  </div>
+                </div>
+
+                <div class="between" style="padding:0 2px">
+                  <span class="tiny muted"><b style="color:var(--ink)">3 items</b> in cart</span>
+                  <span class="tiny"><b style="color:var(--ink)">৳1,168.50</b> due</span>
+                </div>
+              </div>
+              <div style="padding:0 14px 10px"><button class="bt pri" style="width:100%;height:42px"><i data-lucide="credit-card"></i> Checkout ৳1,168.50</button></div>
+              <nav class="mob-nav">
+                <a><i data-lucide="layout-dashboard"></i> Home</a>
+                <a><i data-lucide="package"></i> Products</a>
+                <a class="on"><i data-lucide="scan-line"></i> Sell</a>
+                <a><i data-lucide="bar-chart-3"></i> Reports</a>
+                <a><i data-lucide="menu"></i> More</a>
+              </nav>
+            </div>
+          </div>
+        </figure>
+
+        <!-- M3 assistant -->
+        <figure style="margin:0">
+          <figcaption class="frame-cap"><span class="dot"></span><b>Mobile AI assistant</b><em>390 × 844</em></figcaption>
+          <div class="frame-body mobile">
+            <div class="mob">
+              <div class="mob-notch"></div>
+              <div class="mob-status"><span>9:41</span><span class="icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+              <div class="mob-head">
+                <span class="av" style="background:var(--grad);color:#070b16"><i data-lucide="sparkles"></i></span>
+                <div class="grow"><b>AI assistant</b><small>Reading live stock · 142 products</small></div>
+                <span class="ic"><i data-lucide="history"></i></span>
+              </div>
+              <div class="mob-body">
+                <div class="mob-chat">
+                  <div class="msg ai"><span class="av"><i data-lucide="sparkles"></i></span><div class="bubble">Hi Rahim. Ask me about stock, margins or what to reorder.</div></div>
+                  <div class="msg me"><span class="av">RH</span><div class="bubble">মিল্ক কত বাকি আছে?</div></div>
+                  <div class="msg ai"><span class="av"><i data-lucide="sparkles"></i></span><div class="bubble" style="max-width:250px">
+                    <b>Fresh Milk 1L</b> has <b>6 units</b> left in Gulshan and 18 in Dhanmondi. At the current rate that is 2 days.
+                    <div class="ans-card" style="padding:8px">
+                      <div class="between" style="font-size:8px"><span>Stock left</span><span class="badge dng">2 days</span></div>
+                      <div class="meter dng" style="margin-top:5px"><i style="width:15%"></i></div>
+                    </div>
+                    <div class="row" style="margin-top:6px;gap:4px"><button class="bt sm pri" style="font-size:9px">Reorder 24</button><button class="bt sm" style="font-size:9px">Branches</button></div>
+                  </div></div>
+                  <div class="msg me"><span class="av">RH</span><div class="bubble">Add 24 units from Akij Dairy.</div></div>
+                  <div class="msg ai"><span class="av"><i data-lucide="sparkles"></i></span><div class="bubble" style="max-width:250px"><span class="badge ok"><i data-lucide="check"></i> Draft PO created</span><div class="tiny muted" style="margin-top:4px">PO-2601-004 · ৳1,872 · delivery Thu</div></div></div>
+                </div>
+
+                <div class="suggest" style="padding:0">
+                  <span class="chip" style="font-size:9px"><i data-lucide="clock"></i> Expiring?</span>
+                  <span class="chip" style="font-size:9px"><i data-lucide="wallet"></i> Profit</span>
+                  <span class="chip" style="font-size:9px"><i data-lucide="git-branch"></i> Branches</span>
+                </div>
+
+                <div class="composer" style="margin:0">
+                  <span class="mic" style="background:var(--grad);color:#070b16;border-color:transparent"><i data-lucide="mic"></i></span>
+                  <div class="wave" style="flex:1"><i style="height:6px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:7px"></i><i style="height:12px"></i><i style="height:9px"></i></div>
+                  <span class="send"><i data-lucide="arrow-up"></i></span>
+                </div>
+                <div class="tiny dim" style="text-align:center">Listening in বাংলা · tap mic to send</div>
+              </div>
+              <nav class="mob-nav">
+                <a><i data-lucide="layout-dashboard"></i> Home</a>
+                <a><i data-lucide="package"></i> Products</a>
+                <a><i data-lucide="scan-line"></i> Sell</a>
+                <a><i data-lucide="bar-chart-3"></i> Reports</a>
+                <a class="on"><i data-lucide="sparkles"></i> AI</a>
+              </nav>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <!-- SCREENS:END -->
+
+  <!-- ============================ flows ============================ -->
+  <section class="sheet" id="flows">
+    <div class="sheet-head">
+      <span class="kicker">04</span>
+      <div>
+        <h2 class="sheet-title">Core flows</h2>
+        <p class="sheet-sub">The five journeys that decide whether a shop owner keeps using the product. Every flow ends in a saved, visible outcome.</p>
+      </div>
+      <div class="sheet-meta">
+        <span class="pill"><i data-lucide="route"></i> 5 journeys</span>
+        <span class="pill"><i data-lucide="timer"></i> &lt; 60 s each</span>
+      </div>
+    </div>
+
+    <div class="fgrid c2">
+      <div class="fcard">
+        <h3><i data-lucide="user-plus"></i> Onboarding → first product</h3>
+        <p>Company signup to a stocked shelf in under four minutes.</p>
+        <div class="flow">
+          <div class="fnode"><span class="n">01</span><b>Create company</b><p>Name, company ID, email, password. Facebook optional.</p><div class="chips"><span class="badge info">Admin</span></div></div>
+          <div class="farrow"><i data-lucide="arrow-right"></i></div>
+          <div class="fnode"><span class="n">02</span><b>Default branch</b><p>Auto-created. Currency, tax and language prefilled.</p></div>
+          <div class="farrow"><i data-lucide="arrow-right"></i></div>
+          <div class="fnode"><span class="n">03</span><b>Add product</b><p>Scan or type barcode, set qty, price, expiry.</p></div>
+          <div class="farrow"><i data-lucide="arrow-right"></i></div>
+          <div class="fnode"><span class="n">04</span><b>First sale</b><p>POS cart → receipt PDF → stock decremented.</p><div class="chips"><span class="badge ok">Done</span></div></div>
+        </div>
+        <div class="flow-note">Escape hatch: “Load demo store” fills a sample catalogue so the dashboard is never empty.</div>
+      </div>
+
+      <div class="fcard">
+        <h3><i data-lucide="scan-line"></i> Counter sale (online / offline)</h3>
+        <p>One screen, three taps, receipt out — even with no internet.</p>
+        <div class="flow">
+          <div class="fnode"><span class="n">01</span><b>Scan</b><p>Camera or USB scanner resolves SKU instantly.</p></div>
+          <div class="farrow"><i data-lucide="arrow-right"></i></div>
+          <div class="fnode"><span class="n">02</span><b>Adjust cart</b><p>Qty, discount, customer, payment method.</p></div>
+          <div class="farrow"><i data-lucide="arrow-right"></i></div>
+          <div class="fnode"><span class="n">03</span><b>Charge</b><p>Cash / card / bKash. Idempotent client ref.</p></div>
+          <div class="farrow"><i data-lucide="arrow-right"></i></div>
+          <div class="fnode"><span class="n">04</span><b>Receipt</b><p>PDF, WhatsApp or print. Queued if offline.</p><div class="chips"><span class="badge warn">Offline-safe</span></div></div>
+        </div>
+      </div>
+
+      <div class="fcard">
+        <h3><i data-lucide="sparkles"></i> Weekly AI briefing → reorder</h3>
+        <p>Monday morning: read, approve, receive. No spreadsheet.</p>
+        <div class="flow">
+          <div class="fnode"><span class="n">01</span><b>Briefing ready</b><p>Revenue, margin, dead stock, restock list.</p></div>
+          <div class="farrow"><i data-lucide="arrow-right"></i></div>
+          <div class="fnode"><span class="n">02</span><b>Review priorities</b><p>Ranked by lost-sales risk and capital tied.</p></div>
+          <div class="farrow"><i data-lucide="arrow-right"></i></div>
+          <div class="fnode"><span class="n">03</span><b>Create POs</b><p>One click per supplier, WhatsApp or email sent.</p></div>
+          <div class="farrow"><i data-lucide="arrow-right"></i></div>
+          <div class="fnode"><span class="n">04</span><b>Receive</b><p>Stock and expiry batches update automatically.</p></div>
+        </div>
+      </div>
+
+      <div class="fcard">
+        <h3><i data-lucide="clock"></i> Expiry rescue</h3>
+        <p>Turn a write-off into a discount before the date passes.</p>
+        <div class="flow">
+          <div class="fnode"><span class="n">01</span><b>Signal</b><p>Batch enters 30 / 14 / 7 / 3-day window.</p></div>
+          <div class="farrow"><i data-lucide="arrow-right"></i></div>
+          <div class="fnode"><span class="n">02</span><b>AI discount</b><p>Suggests 10–50% by days left and velocity.</p></div>
+          <div class="farrow"><i data-lucide="arrow-right"></i></div>
+          <div class="fnode"><span class="n">03</span><b>Apply</b><p>Price drops in POS, badge on product card.</p></div>
+          <div class="farrow"><i data-lucide="arrow-right"></i></div>
+          <div class="fnode"><span class="n">04</span><b>Sell or write off</b><p>Damaged/returned logged with reason.</p><div class="chips"><span class="badge dng">Loss tracked</span></div></div>
+        </div>
+      </div>
+
+      <div class="fcard span2">
+        <h3><i data-lucide="users"></i> Invite staff → permission boundary</h3>
+        <p>Owners delegate selling and stock entry without exposing money, suppliers or settings.</p>
+        <div class="flow">
+          <div class="fnode" style="width:210px"><span class="n">01</span><b>Invite by email</b><p>Choose role, branch and PIN for POS.</p></div>
+          <div class="farrow"><i data-lucide="arrow-right"></i></div>
+          <div class="fnode" style="width:210px"><span class="n">02</span><b>Staff signs in</b><p>Sees Dashboard, Products, POS, Transfers.</p><div class="chips"><span class="badge info">Staff</span></div></div>
+          <div class="farrow"><i data-lucide="arrow-right"></i></div>
+          <div class="fnode" style="width:210px"><span class="n">03</span><b>Blocked actions</b><p>Suppliers, settings and reports are read-only.</p><div class="chips"><span class="badge warn">View only</span></div></div>
+          <div class="farrow"><i data-lucide="arrow-right"></i></div>
+          <div class="fnode" style="width:210px"><span class="n">04</span><b>Audit</b><p>Every adjustment lands in Activity history.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ system ============================ -->
+  <section class="sheet" id="system">
+    <div class="sheet-head">
+      <span class="kicker">05</span>
+      <div>
+        <h2 class="sheet-title">Responsive, language &amp; accessibility</h2>
+        <p class="sheet-sub">Rules that keep the product usable on a ৳12,000 Android phone in a market and a 27-inch showroom desktop.</p>
+      </div>
+      <div class="sheet-meta">
+        <span class="pill"><i data-lucide="smartphone"></i> 390 → 1440</span>
+        <span class="pill"><i data-lucide="languages"></i> EN / বাংলা</span>
+      </div>
+    </div>
+
+    <div class="fgrid c3">
+      <div class="fcard">
+        <h3><i data-lucide="monitor-smartphone"></i> Breakpoints</h3>
+        <p>Mobile-first. The POS grid and tables collapse before anything becomes unreadable.</p>
+        <div class="bp">
+          <div class="bp-col"><div class="bar" style="height:44px">390</div><span class="lbl">Phone</span></div>
+          <div class="bp-col"><div class="bar" style="height:58px">640</div><span class="lbl">Large phone</span></div>
+          <div class="bp-col"><div class="bar" style="height:78px">768</div><span class="lbl">Tablet</span></div>
+          <div class="bp-col"><div class="bar" style="height:100px">1024</div><span class="lbl">Laptop</span></div>
+          <div class="bp-col"><div class="bar" style="height:126px">1440</div><span class="lbl">Desktop</span></div>
+        </div>
+        <div class="demo-note">
+          <b>&lt; 1024</b> sidebar becomes a drawer · <b>&lt; 768</b> KPI grid 2-up, POS cart becomes a bottom sheet ·
+          <b>&lt; 640</b> tables switch to stacked cards.
+        </div>
+      </div>
+
+      <div class="fcard">
+        <h3><i data-lucide="languages"></i> Bilingual</h3>
+        <p>English and বাংলা are equal citizens — not an afterthought translation layer.</p>
+        <div class="demo-col" style="gap:8px">
+          <div class="pnl" style="padding:9px 11px"><div class="between"><b style="font-size:10px">Dashboard</b><span class="badge neu">EN</span></div><div class="tiny muted">Stock value · Revenue 30d · Restock</div></div>
+          <div class="pnl" style="padding:9px 11px"><div class="between"><b style="font-size:10px;font-family:'Hind Siliguri'">ড্যাশবোর্ড</b><span class="badge info">বাং</span></div><div class="tiny muted" style="font-family:'Hind Siliguri';font-size:10.5px">স্টকের মূল্য · ৩০ দিনের আয় · পুনরায় স্টক</div></div>
+        </div>
+        <div class="demo-note">Bangla numerals toggle with locale. Line-height +8% for Bangla. No text baked into images.</div>
+      </div>
+
+      <div class="fcard">
+        <h3><i data-lucide="accessibility"></i> Accessibility</h3>
+        <p>Targeting WCAG 2.2 AA. Practical, testable rules.</p>
+        <div class="a11y-list">
+          <div class="a11y"><span class="tick"><i data-lucide="check"></i></span><span><b>4.5:1</b> body contrast, <b>3:1</b> large text and UI borders.</span></div>
+          <div class="a11y"><span class="tick"><i data-lucide="check"></i></span><span><b>44 × 44 px</b> minimum touch targets in POS and mobile nav.</span></div>
+          <div class="a11y"><span class="tick"><i data-lucide="check"></i></span><span>Visible <b>focus ring</b> on every interactive element.</span></div>
+          <div class="a11y"><span class="tick"><i data-lucide="check"></i></span><span>Status is never colour-only — icon + label always.</span></div>
+          <div class="a11y"><span class="tick"><i data-lucide="check"></i></span><span><b>prefers-reduced-motion</b> disables aurora, tilt and float.</span></div>
+          <div class="a11y"><span class="tick"><i data-lucide="check"></i></span><span>Charts ship with a <b>table fallback</b> and text summary.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <img class="brand-full sm" src="assets/logo-veltory.png" alt="Veltory" />
+    <span>Veltory — UI/UX Design Kit v1.0 · 2026</span>
+    <span class="r">
+      <span>14 screens</span><span>2 themes</span><span>EN / বাংলা</span><span>Figma-importable</span>
+    </span>
+  </footer>
+</main>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="assets/board.js"></script>
+</body>
+</html>

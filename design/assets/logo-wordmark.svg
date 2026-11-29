@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" width="760" height="200" role="img" aria-label="Veltory">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset=".55" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#c084fc"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b18"/>
+      <stop offset="1" stop-color="#0c1329"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset=".5" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#c084fc"/>
+    </linearGradient>
+    <linearGradient id="pulse" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a5f3fc"/>
+      <stop offset=".5" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e0e7ff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".45" r=".62">
+      <stop offset="0" stop-color="#6366f1" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#8ab4ff" stroke-opacity=".1" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <g transform="translate(0 22) scale(.3047)">
+    <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+    <rect width="512" height="512" rx="116" fill="url(#grid)"/>
+    <circle cx="256" cy="240" r="212" fill="url(#glow)"/>
+    <path d="M256 138 L384 204 L256 270 L128 204 Z" fill="#818cf8" fill-opacity=".2" stroke="url(#edge)" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M128 204 L256 270 L256 402 L128 336 Z" fill="#818cf8" fill-opacity=".1" stroke="url(#edge)" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M384 204 L256 270 L256 402 L384 336 Z" fill="#c084fc" fill-opacity=".08" stroke="url(#edge)" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M150 318 L192 318 L210 288 L236 352 L258 302 L276 318 L362 318" fill="none" stroke="url(#pulse)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M392 118 C396 144 408 156 434 160 C408 164 396 176 392 202 C388 176 376 164 350 160 C376 156 388 144 392 118 Z" fill="url(#pulse)"/>
+  </g>
+
+  <text x="188" y="92" font-family="'Space Grotesk','Inter','Segoe UI',sans-serif" font-size="60" font-weight="700" letter-spacing="-1.5" fill="#e9edf8">Stock<tspan fill="url(#g)">Monitor</tspan></text>
+  <text x="190" y="132" font-family="'Inter','Segoe UI',sans-serif" font-size="14" font-weight="600" letter-spacing="7.5" fill="#93a0bd">AI INVENTORY OS</text>
+  <rect x="190" y="150" width="52" height="3" rx="1.5" fill="url(#g)"/>
+</svg>
